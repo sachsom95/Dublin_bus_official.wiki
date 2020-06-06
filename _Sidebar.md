@@ -1,1 +1,1 @@
-test
+[Django installation](https://github.com/sachsom95/Dublin_bus_official/wiki/Django-wiki#-installation-of-django)
