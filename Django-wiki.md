@@ -18,3 +18,16 @@ Now we can start working on the project
  
  > Author: Sachin <br>
    Date: 6 Jun
+
+<h3> The Directories </h3>
+
+Now that Django has created all the file structure for us lets look at them the first file is
+1. manage.py - This file is used to run all the commands which are executed via the terminal **DO NOT MAKE ANY CHANGES TO THIS FILE**
+
+2. __init__.py - Normal python file which tells Python that this directory is a package we in flask have to make our own __init__ file
+
+3. settings.py - Has all the settings for our web app which we can tweak, it also has a secret key which will provide us with some security features when we go into production we must hide it other settings include one for DB. Each section has a link to the documentation
+
+4. urls.py - setup for mapping of URLs for different users.
+
+5. wsgi.py - Django sets up a default wsgi server for us to use.**DO NOT MODIFY THIS**
