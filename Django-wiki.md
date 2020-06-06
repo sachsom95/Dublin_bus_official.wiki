@@ -28,3 +28,8 @@ Now that Django has created all the file structure for us lets look at them the 
 4. urls.py - setup for mapping of URLs for different users.
 
 5. wsgi.py - Django sets up a default wsgi server for us to use.**DO NOT MODIFY THIS**
+
+<h3> Run WSGI server Hello,World! </h3>
+
+In your terminal run command <code>python manage.py runserver</code> to run our Skeleton app, you will see the port in which Django has been launched usually it will be port :8000
+so open localhost:port_number in browser to see our Django app.
