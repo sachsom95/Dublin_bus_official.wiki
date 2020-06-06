@@ -6,4 +6,7 @@
 
 `source activate your_env_name`
 
-Now in terminal go to your folder where the project will be cloned and use the command `conda install Django` after which proceed to install Django. To see if Django was installed properly check the version by typing in `python -m django --version`. you can see that the version will be _3.0.3_ conragulations Django is installed 
+Now in terminal go to your folder where the project will be cloned and use the command `conda install Django` after which proceed to install Django. To see if Django was installed properly check the version by typing in `python -m django --version`. you can see that the version will be _3.0.3_ congratulations Django is installed.
+ > Author: Sachin
+   Date: 6 Jun
+
