@@ -33,3 +33,11 @@ Now that Django has created all the file structure for us lets look at them the 
 
 In your terminal run command <code>python manage.py runserver</code> to run our Skeleton app, you will see the port in which Django has been launched usually it will be port :8000
 so open localhost:port_number in browser to see our Django app.
+If you go to link <code> localhost:port_number/admin </code> you will see an admin page we won't be able to type in the credentials yet. If you remember there was a file called `urls.py` if we go there we see the following code 
+```
+    urlpatterns = [
+    path('admin/', admin.site.urls),
+    ]
+```
+
+This means if we go to the link called `admin/` run the logic contained in `admin.site.urls` this is how we do route logic in Django similar to @routes in flask
