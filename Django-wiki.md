@@ -8,16 +8,13 @@
 
 Now in terminal go to your folder where the project will be cloned and use the command `conda install Django` after which proceed to install Django. To see if Django was installed properly check the version by typing in `python -m django --version`. you can see that the version will be _3.0.3_ congratulations Django is installed.
 
- > Author: Sachin <br>
-   Date: 6 Jun
 
 <h3> Starting a new Django Project</h3>
 Before we start a new project we can view all the subcommands that are available to use in Django by typing the command <code>django-admin</code> with this we will be able to see all the Django commands with one of them being <code>startproject</code> to create a Django project so we should type in <code>django-admin startproject project_name</code> this will create a full Django project with directories in the working directory like this: <br><img width="100%" alt="Screenshot 2020-06-06 at 13 59 16" src="https://user-images.githubusercontent.com/55349036/83944791-1ee3d180-a7fe-11ea-8982-b87a27d0397d.png">
 
 Now we can start working on the project
  
- > Author: Sachin <br>
-   Date: 6 Jun
+
 
 <h3> The Directories </h3>
 
