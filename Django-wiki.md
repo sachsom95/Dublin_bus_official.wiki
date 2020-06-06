@@ -41,3 +41,11 @@ If you go to link <code> localhost:port_number/admin </code> you will see an adm
 ```
 
 This means if we go to the link called `admin/` run the logic contained in `admin.site.urls` this is how we do route logic in Django similar to @routes in flask
+
+<h3> Projects </h3>
+
+In Django, we have set up the basic website something that is confusing is that in this application itself we can have multiple apps which are its own things. So we can have a blog site an online store etc so a single project can have multiple apps this can be a good thing as we can use this to separate out features and we can add them to multiple projects example if we really like our blog app we can use it in multiple apps.
+```
+                                          python manage.py startapp app_name
+```
+Is the command to create an app. After executing the command we will see a new folder structure like this:![](<img width="300" alt="Screenshot 2020-06-06 at 21 15 53" src="https://user-images.githubusercontent.com/55349036/83953765-f3cba300-a83a-11ea-9dd6-33732ac7b587.png">)
