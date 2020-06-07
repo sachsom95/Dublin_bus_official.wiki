@@ -1,0 +1,8 @@
+This page will be used as an index for all the imports we will use or know about. Because multiple users may use different libraries and will be hard to debug
+
+***
+1. from django.urls import path,include
+   used in urls.py to do tell where Django to look for modules when we go to a path
+
+2. from django.http import HttpResponse
+   used in making HttpResponse in views.py
