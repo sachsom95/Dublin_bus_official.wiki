@@ -10,7 +10,7 @@ Now in terminal go to your folder where the project will be cloned and use the c
 
 
 <h3> Starting a new Django Project</h3>
-Before we start a new project we can view all the subcommands that are available to use in Django by typing the command <code>django-admin</code> with this we will be able to see all the Django commands with one of them being <code>startproject</code> to create a Django project so we should type in <code>django-admin startproject project_name</code> this will create a full Django project with directories in the working directory like this: <br><img width="100%" alt="Screenshot 2020-06-06 at 13 59 16" src="https://user-images.githubusercontent.com/55349036/83944791-1ee3d180-a7fe-11ea-8982-b87a27d0397d.png">
+Before we start a new project we can view all the subcommands that are available to use in Django by typing the command <code>django-admin</code> with this we will be able to see all the Django commands with one of them being <code>startproject</code> to create a Django project so we should type in <code>django-admin startproject project_name</code> this will create a full Django project with directories in the working directory like this: <br><img width="300" alt="Screenshot 2020-06-06 at 13 59 16" src="https://user-images.githubusercontent.com/55349036/83944791-1ee3d180-a7fe-11ea-8982-b87a27d0397d.png">
 
 Now we can start working on the project
  
@@ -49,3 +49,47 @@ In Django, we have set up the basic website something that is confusing is that 
     python manage.py startapp app_name
 ```
 Is the command to create an app. After executing the command we will see a new folder structure like this:<br><img width="300" alt="Screenshot 2020-06-06 at 21 15 53" src="https://user-images.githubusercontent.com/55349036/83953765-f3cba300-a83a-11ea-9dd6-33732ac7b587.png">
+
+<h3> Routing </h3>
+Routing is a bit of a difficult topic in Django so I will try to explain with the example which we have continued from above where we have already set up a project called blog.
+The first module we will look at is the `views.py` file in the blog directory which we created. If we go there we will have a single line of import <code> from django.shortcuts import render</code> and we see render is already imported for us we will make another import from django httpresponse <code>from django.http import HttpResponse
+</code> And after that we will create a function called home which will handle the traffic from home so the full file will look like this
+ 
+    from django.shortcuts import render
+    from django.http import HttpResponse
+
+    def home(request):
+      return HttpResponse('<h1>BLOG HOME</h1>')
+
+    def about(request):
+      return HttpResponse('<h1>About</h1>')
+
+so we have a function called home it will take a `response` (we will talk about response later) argument and return a response. Show what the user wants to see when he accesses a particular URL and how we want to handle certain routes.
+
+Now make a urls.py file in the blogs and make it similar to urls.py in our django_project folder.
+
+```python
+from django.contrib import admin
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.home,name="blog-home"),
+    path('about/', views.about,name="blog-about")
+]
+```
+
+Note that we imported views using a relative path because it's from the same package. look at the following code
+`path('', views.home,name="blog-home"),` it means when we get a path called '' execute function 'home' from views. basically we mapped the url to function in views.py. But the thing is if we simply type our address now it won't work because in our django-project directory we have another urls.py file so this file will tell whole website to what pages user must be sent if open the projects url.py file we get something like this
+```python
+from django.contrib import admin
+from django.urls import path,include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('blog/',include('blog.urls'))
+]
+```
+so if we type localhost:8000/blog/ this tells our project url.py to check for blog/ and indeed we find it. Now there is a statement called `include('blogs.urls'))` which means redirect to the package blog URLs module. Note now the important concept <b> along with passing to blog.urls we pass the additional URL which we type here we typed only localhost:8000/blog/ so it will pass everything after blog/ as an argument to blog.url</b> where it will check and since we did not pass anything the code `path('', views.home,name="blog-home"),` will be activated which will redirect to execute views.home and we get hello world website. This was a difficult topic and let's try another example. Let user in browser type localhost:8000/blog/about. Now in project url.py django will look for paths with /blog and indeed it finds one. The path has an include which asks Django to go to blog.url django goes there along with argument which is rest of the ur which is /about. In that urls.py Django looks at path associated with /about and sees that it asks Django to run function about() in view module.
+
+Now what if we wanted Django to redirect us directly to the blog home page in that case simply change the path in project urls.py to `path('',include('blog.urls'))` and test it out. 
