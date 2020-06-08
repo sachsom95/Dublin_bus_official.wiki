@@ -4,3 +4,4 @@
 4. [Hello,World](https://github.com/sachsom95/Dublin_bus_official/wiki/Django-wiki#-run-wsgi-server-helloworld-)
 5. [Setting up projects](https://github.com/sachsom95/Dublin_bus_official/wiki/Django-wiki#-projects-)
 6. [Routing](https://github.com/sachsom95/Dublin_bus_official/wiki/Django-wiki#-routing-)
+7. [Templating](https://github.com/sachsom95/Dublin_bus_official/wiki/Django-Templating#-templates-)
