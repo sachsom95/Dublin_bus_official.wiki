@@ -17,3 +17,10 @@ Now that Django knows where to look for the template we can use the render funct
 Now to do the render we write `return render(request,'directoryname/html_page.html')` we can have a third argument as well which will be the data which we can pass `return render(request,'directoryname/html_page.html',data)`. And use it access data via templates.
 
 <h3> Templating Engine syntax </h3>
+
+For loops will have syntax:
+```
+{% for post in posts %}
+
+{% endfor %}
+```
