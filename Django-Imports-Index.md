@@ -5,4 +5,7 @@ This page will be used as an index for all the imports we will use or know about
    used in urls.py to do tell where Django to look for modules when we go to a path
 
 2. `from django.http import HttpResponse`<br>
-   used in making HttpResponse in views.py
+   used in making HttpResponse in views.py\
+
+3. `from django.shortcuts import render` <br>
+    used to serve the template using the render command
