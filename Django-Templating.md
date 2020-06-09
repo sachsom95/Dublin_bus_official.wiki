@@ -18,9 +18,73 @@ Now to do the render we write `return render(request,'directoryname/html_page.ht
 
 <h3> Templating Engine syntax </h3>
 
-For loops will have syntax:
+For loops will have the syntax:
 ```
 {% for post in posts %}
-
+   inside the for loop
 {% endfor %}
 ```
+
+In Django templates, anything with logic will be enclosed in 
+```
+{% %}
+```
+And variables will be accessed using this:
+```
+{{ variable_x }}
+```
+<h3> Passing Variable to templates </h3>
+Passing values to templates through render function is a bit different compared to how we passed data via flask.
+
+```
+return render(request,'directoryname/html_page.html',context)
+```
+The first thing to know is that we can only pass a dictionary we cannot pass anything else and generally this dictionary which we pass is called a context variable. But just because we can only pass a dictionary doesn't mean we can't pass any other datatypes, in fact, we can wrap whatever we want into a dictionary and access it using the keyword. Interestingly we can pass a dictionary inside a dictionary and how we access elements is using the dot notation rather than the use of [] bracket.
+
+For now, let's use a dummy dictionary which I have saved and kept in views file usually these will be obtained from database queries and this dictionary will be wrapped into a context dictionary and passed to render method like shown below:
+
+```python
+from django.shortcuts import render
+# Dummy data
+posts =[
+    {'author':'sachin',
+     'title':'Blog post1',
+     'content':'First post content',
+     'date_posted':'August 28, 2018'},
+
+    {'author':'soman',
+     'title':'Blog post2',
+     'content':'First post content',
+     'date_posted':'August 28, 2018'}
+      ]
+# Create your views here.
+
+def home(request):
+    context = { 'post': posts }
+    return render(request,'blog/home.html',context)
+
+```
+
+This file has a list named post which I will pass to a context dictionary with keyword 'post'. Now let's look at the template file:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+</head>
+<body>
+
+    {% for post in post %}
+         <h1>{{ post.title }}</h1>
+         <p>By {{ post.author }} on {{  post.date_posted }}</p>
+
+    {% endfor %}
+
+</body>
+</html>
+
+```
+
+From this, we can see that in HTML template we directly access the variable content using the key of dictionary 'context'. The for loop iterates over a list which has a dictionary inside look at how the dictionary is accessd inside the template using the dot convention.
