@@ -7,3 +7,4 @@
 7. [Templating](https://github.com/sachsom95/Dublin_bus_official/wiki/Django-Templating#-templates-)
 8. [Django templating Engine syntax](https://github.com/sachsom95/Dublin_bus_official/wiki/Django-Templating#-templating-engine-syntax-)
 9. [Passing variable to template](https://github.com/sachsom95/Dublin_bus_official/wiki/Django-Templating#-passing-variable-to-templates-)
+10. [Template inheritance](https://github.com/sachsom95/Dublin_bus_official/wiki/Template-Inheritance#-inheritance-)
