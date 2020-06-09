@@ -88,3 +88,9 @@ This file has a list named post which I will pass to a context dictionary with k
 ```
 
 From this, we can see that in HTML template we directly access the variable content using the key of dictionary 'context'. The for loop iterates over a list which has a dictionary inside look at how the dictionary is accessd inside the template using the dot convention.
+
+One observation I noticed which seems to be different from flask is that I cannot pass multiple variables into the render function if we do that there is a change in functionality of the webpage so whatever data you want must be enclosed in a single dictionary. It doesn't mean we can only pass the same dictionary we pass any dictionary but just one.
+
+<h3> True condition </h3>
+
+One thing that is different from conventional programming is the case of 'if condition' True, In templates if an element exist and is passed in if condition it will be seemed as a True condition.
