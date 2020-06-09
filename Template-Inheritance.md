@@ -65,3 +65,28 @@ For this lets make a base Html file which will be inherited by both the codes we
 </body>
 </html>
 ```
+
+So the base Html will have something called a 'block' this is where we add the elements which vary between sites.
+
+Using inheritance on home.html and about.html
+home.html:
+```html
+{% extends "blog/base.html" %}
+
+{% block content %}
+    {% for post in post %}
+         <h1>{{ post.title }}</h1>
+         <p>By {{ post.author }} on {{  post.date_posted }}</p>
+
+    {% endfor %}
+{% endblock content %}
+```
+
+and about.html:
+```html
+{% extends "blog/base.html" %}
+{% block content %}
+<h1> about hehe</h1>
+{% endblock content%}
+```
+The example should be sufficient to understand everything.
