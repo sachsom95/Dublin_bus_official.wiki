@@ -12,4 +12,3 @@ Javascript and JQuery, HTML, CSS are the current structuring languages that will
 
 ## User Flow Considerations 
 The diagram below shows the first steps a customer might look for when first using the application... 
-<img width="734" alt="Screenshot 2020-06-05 at 19 27 08" src="https://user-images.githubusercontent.com/55349036/84264166-9ffdda00-ab18-11ea-81c3-5275a3e117c4.png">
