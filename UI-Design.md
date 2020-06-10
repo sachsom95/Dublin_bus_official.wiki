@@ -8,10 +8,14 @@ The beginning designs for this project were first created with MockFlow.com. The
 ## Initial Tools
 After establishing the initial ideas I researched several tools that would help bring an interactive and easy to use design to life. 
 
-Bootstrap is a tool that makes websites easy to build, more responsive and helps to give a sleek and professional finish that impacts user experience. 
+The one that is the most influential is Bootstrap. This is a tool that makes websites easy to build, more responsive and helps to give a sleek and professional finish that impacts user experience. The images below illustrate the beginning app concepts. The use of bootstrap makes it easier to see the finished project in a desktop and mobile format. Therefore when creating for optimal user performance decisions of the design in both formats can be made simultaneously. The images below are examples of the design in regards to desktop and mobile development. 
+<img width="1220" alt="Screen Shot 2020-06-09 at 3 23 30 PM" src="https://user-images.githubusercontent.com/54979804/84265561-f0763700-ab1a-11ea-8718-53be96d89453.png">
+<img width="356" alt="Screen Shot 2020-06-09 at 4 04 54 PM" src="https://user-images.githubusercontent.com/54979804/84265589-f835db80-ab1a-11ea-8134-cfcaf499c04b.png">
+<img width="359" alt="Screen Shot 2020-06-09 at 4 04 46 PM" src="https://user-images.githubusercontent.com/54979804/84265591-f9ff9f00-ab1a-11ea-8904-ce6564a0f50f.png">
 <img width="1200" alt="Screen Shot 2020-06-09 at 3 54 25 PM" src="https://user-images.githubusercontent.com/54979804/84265322-95dcdb00-ab1a-11ea-870a-64067c129656.png">
 
-Javascript and JQuery, HTML, CSS are the current structuring languages that will be used in the website, however some research into react will also be done. This is because while react and JQuery are similar in use, you can do things with react that you can't do with JQuery and vice versa. JQuery is often considered a good building block and React is seen as a bit more complex, so the ultimate decision will be the one that fits the best with the tools being used to create the website.   
+## Languages and the like 
+Javascript and JQuery, HTML, CSS are the current structuring languages that will be used in the website, however some research into React will also be done. This is because while React and JQuery are similar in use, you can do things with React that you can't do with JQuery and vice versa. JQuery is often considered a good building block and React is seen as a bit more complex, so the ultimate decision will be the one that fits the best with the tools being used to create the website. Bootstrap is commonly used with JQuery, but it is possible to also use React.    
 
 ## User Flow Considerations 
 The diagram below shows the first steps a customer might look for when first using the application... 
