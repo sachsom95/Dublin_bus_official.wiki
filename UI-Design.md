@@ -20,8 +20,19 @@ The images below are examples of the design in regards to desktop and mobile dev
 ## Languages and the like 
 Javascript and JQuery, HTML, CSS are the current structuring languages that will be used in the website, however some research into ReactJS will also be done. This is because while ReactJS and JQuery are similar in use, you can do things with ReactJS that you can't do with JQuery and vice versa. JQuery is often considered a good building block and ReactJS is seen as a bit more complex, so the ultimate decision will be the one that fits the best with the tools being used to create the website. Bootstrap is commonly used with JQuery, but it is possible to also use ReactJS effectively.    
 
-## User Flow Considerations 
+## User Flow and Stories 
 The key to good User Interface Design is understanding the customer and the problems they would like to be solved. Our user is one that is going to be traveling and therefore an accurate app that is easy to use on the go will make the use experience optimal. It is crucial that the app is easy to use and accurate. Also a clear journey outline of which stops to get off at and how much the journey would cost is important to the user. 
+
+A few of the user stories have already been given to us by the project specifications.
+
+* Bus route selection  
+* Origin Stop selection  
+* Destination stop selection + choose destination on map - 
+* Time of day selection
+* Day of the week selection
+* Current weather selection
+* Display estimate of travel time based on these selections 
+ 
 
 The features that would be the most important are easy to identify selection menus, a map, and a links to common destinations in the city. 
 
