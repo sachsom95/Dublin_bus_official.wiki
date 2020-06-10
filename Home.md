@@ -8,14 +8,16 @@ Use this wiki to Make notes or documentation for other Collaborators. You may al
 
 
 
-### Index For Databases
+###  Databases
 
 * [All things database](https://github.com/sachsom95/Dublin_bus_official/wiki/Database)
 
 
 
 
-### Index For UI 
+### All things UI 
+
+[User interface yall](https://github.com/sachsom95/Dublin_bus_official/wiki/UI-Design#initial-designs)
 
 
 
