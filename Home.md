@@ -17,7 +17,7 @@ Use this wiki to Make notes or documentation for other Collaborators. You may al
 
 ### All things UI 
 
-[User interface yall](https://github.com/sachsom95/Dublin_bus_official/wiki/UI-Design#initial-designs)
+* [User interface yall](https://github.com/sachsom95/Dublin_bus_official/wiki/UI-Design#initial-designs)
 
 
 
