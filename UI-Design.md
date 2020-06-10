@@ -23,7 +23,7 @@ Javascript and JQuery, HTML, CSS are the current structuring languages that will
 ## User Flow and Stories 
 The key to good User Interface Design is understanding the customer and the problems they would like to be solved. Our user is one that is going to be traveling and therefore an accurate app that is easy to use on the go will make the use experience optimal. It is crucial that the app is easy to use and accurate. Also a clear journey outline of which stops to get off at and how much the journey would cost is important to the user. 
 
-A few of the user stories have already been given to us by the project specifications.
+A few features have already been given to us by the project specifications. These are the basic desires of the team and what we would like to accomplish and improve upon in the current application. “As a user I want…so that I can better plan my journeys with Dublin Bus”.  
 
 * Bus route selection  
 * Origin Stop selection  
@@ -34,10 +34,13 @@ A few of the user stories have already been given to us by the project specifica
 * Display estimate of travel time based on these selections 
  
 
-The features that would be the most important are easy to identify selection menus, a map, and a links to common destinations in the city. 
+These features are therefore the most important in the design and should be the easiest for the user to identify. 
 
-Therefore creating these features and presenting them in the most simple easy to identify manner would make this web app easy to use. 
+As far as user stories go, the apple app store has some reviews of the Dublin bus app. They mostly complain about interface issues and accuracy of the bus prediction times. These stories already highlight the importance of making the features work well for this web app.  
+<img width="332" alt="Screen Shot 2020-06-10 at 4 41 14 PM" src="https://user-images.githubusercontent.com/54979804/84289280-355d9600-ab3a-11ea-9aa0-8a8e9d023c55.png">
+<img width="322" alt="Screen Shot 2020-06-10 at 4 41 44 PM" src="https://user-images.githubusercontent.com/54979804/84289288-368ec300-ab3a-11ea-896a-dbbcb64245b8.png">
 
-Overwhelming the user with too many choices at once will increase difficulty of use. The use of menus and hiding less critical aspects of the app until the user wishes to use it. 
+Overwhelming the user with too many choices at once will increase difficulty of use. The use of menus will be used to hide noncritical aspects of the app until the user wishes to use it. Such as tourism information, account login, or fare calculators. 
   
-The diagram below shows the first steps a customer might look for when first using the application. 
+The diagram below shows the first steps a customer might look for when first using the application based on these stories. 
+
