@@ -1,6 +1,7 @@
-## Initial Designs 
-The beginning designs for this project were first created with MockFlow.com. The idea behind these mock ups was to start to imagine an app that contained all of the features of the baseline requirements for the project.  
+### Week of June 8th
 
+## Initial Designs 
+The beginning designs for this project were first created with MockFlow.com. The idea behind these mock ups was to start to imagine an app that contained all of the features of the baseline requirements for the project.
 
 ## Initial Tools
 After establishing the initial ideas I researched several tools that would help bring an interactive and easy to use design to life. 
