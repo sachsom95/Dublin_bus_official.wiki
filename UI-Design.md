@@ -2,6 +2,7 @@
 
 ## Initial Designs 
 The beginning designs for this project were first created with MockFlow.com. The idea behind these mock ups was to start to imagine an app that contained all of the features of the baseline requirements for the project.
+<img width="1065" alt="Screen Shot 2020-06-08 at 4 22 42 PM" src="https://user-images.githubusercontent.com/54979804/84265100-2f57bd00-ab1a-11ea-9aa3-9ed5021e5346.png">
 
 ## Initial Tools
 After establishing the initial ideas I researched several tools that would help bring an interactive and easy to use design to life. 
