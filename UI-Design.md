@@ -36,7 +36,7 @@ A few features have already been given to us by the project specifications. Thes
 
 These features are therefore the most important in the design and should be the easiest for the user to identify. 
 
-As far as user stories go, the apple app store has some reviews of the current Dublin bus app that is used today for travel predictions. They mostly complain about interface issues and accuracy of the bus prediction times. These stories already highlight the importance of making the features work well for this web app.  
+As far as user stories go, the apple app store has some reviews of the current Dublin bus app that is used today for travel predictions. They mostly complain about interface issues and accuracy of the bus prediction times. These stories already highlight the importance of making the features work well for this web app. The critiques seen below will be used in consideration for feature functionality.   
 <img width="332" alt="Screen Shot 2020-06-10 at 4 41 14 PM" src="https://user-images.githubusercontent.com/54979804/84289280-355d9600-ab3a-11ea-9aa0-8a8e9d023c55.png">
 <img width="322" alt="Screen Shot 2020-06-10 at 4 41 44 PM" src="https://user-images.githubusercontent.com/54979804/84289288-368ec300-ab3a-11ea-896a-dbbcb64245b8.png">
 
