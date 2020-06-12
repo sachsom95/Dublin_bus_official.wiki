@@ -55,3 +55,5 @@ We have created four user personas that would potentially make use of the app. A
 These users are all very different but their specific needs and goals will benefit anyone using the app. 
 
 The diagram below shows the first steps a customer might look for when first using the application based on these stories. 
+
+<img width="608" alt="Screen Shot 2020-06-12 at 6 35 13 PM" src="https://user-images.githubusercontent.com/54979804/84530859-835dcf80-acdb-11ea-96ba-cdf8bbdc627b.png">
