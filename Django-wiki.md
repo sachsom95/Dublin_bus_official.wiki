@@ -92,4 +92,22 @@ urlpatterns = [
 ```
 so if we type localhost:8000/blog/ this tells our project url.py to check for blog/ and indeed we find it. Now there is a statement called `include('blogs.urls'))` which means redirect to the package blog URLs module. Note now the important concept <b> along with passing to blog.urls we pass the additional URL which we type here we typed only localhost:8000/blog/ so it will pass everything after blog/ as an argument to blog.url</b> where it will check and since we did not pass anything the code `path('', views.home,name="blog-home"),` will be activated which will redirect to execute views.home and we get hello world website. This was a difficult topic and let's try another example. Let user in browser type localhost:8000/blog/about. Now in project url.py django will look for paths with /blog and indeed it finds one. The path has an include which asks Django to go to blog.url django goes there along with argument which is rest of the ur which is /about. In that urls.py Django looks at path associated with /about and sees that it asks Django to run function about() in view module.
 
-Now what if we wanted Django to redirect us directly to the blog home page in that case simply change the path in project urls.py to `path('',include('blog.urls'))` and test it out. 
+Now what if we wanted Django to redirect us directly to the blog home page in that case simply change the path in project urls.py to `path('',include('blog.urls'))` and test it out.
+
+
+<h3> Routing advanced </h3>
+
+Look at following two routing examples from a link used in navbar
+```html
+              <a class="nav-item nav-link" href="{% url 'blog-home' %}">Home</a>
+              <a class="nav-item nav-link" href="/about">About</a>
+```
+Here we see that in first link href is done by using templates and in the template we used keyword called `url` followed by the `name` parameter we provided in url patters
+
+```python
+urlpatterns = [
+    path('', views.home,name="blog-home"),
+    path('about/', views.about,name="blog-about")
+]
+```
+this is a more dynamic approach which is more maintainable as we don't have to manually change stuff when we do any form of changes.
