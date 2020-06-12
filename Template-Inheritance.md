@@ -89,4 +89,9 @@ and about.html:
 <h1> about hehe</h1>
 {% endblock content%}
 ```
-The example should be sufficient to understand everything.
+
+This example really shows the power of inheritance we with a base template can modify all the pages which inherit it and at the same time, we can override them in each page to customize it. The about.html simply extends the base.html and inserts the content in the specified blocks here the block was named content and all stuff was pasted into it. 
+
+<h3> Advanced Example </h3>
+
+A really useful scenario is when we are trying to add styling to the website like the use of bootstrap. In that case, instead of adding the header tag on each page, we can simply add the headers to the base class and every page will inherit it.
