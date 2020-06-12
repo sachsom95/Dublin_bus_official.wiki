@@ -41,6 +41,18 @@ As far as user stories go, the apple app store has some reviews of the current D
 <img width="322" alt="Screen Shot 2020-06-10 at 4 41 44 PM" src="https://user-images.githubusercontent.com/54979804/84289288-368ec300-ab3a-11ea-896a-dbbcb64245b8.png">
 
 Overwhelming the user with too many choices at once will increase difficulty of use. The use of menus will be used to hide noncritical aspects of the app until the user wishes to use it. Such as tourism information, account login, or fare calculators. 
-  
+
+We have created four user personas that would potentially make use of the app. A student, a professional, a senior citizen and a tourist. The student and professional would share similar needs and a senior citizen and a tourist would have other unique needs when using a journey planning travel app. 
+
+**Student needs/goals:** A Student's main needs will be an accurate bus arrival schedule so that they can stay in bed for that extra two minutes of sleep before running out the door for a lecture. Most students might not be able to afford a car so the app should also help them maintain a social life by giving them the best route to meet up with friends in the city. 
+
+**Professional needs/goals:** A young professional might need to use the bus service to get around town quickly to meet clients or attend business meetings or to get to the office on time. Generating the quickest route to get from A to B at a certain time of day is very important for a busy schedule. Since they will be a part of the morning peak commute times and afternoon peak commute times the amount of time they spend on the bus may be longer. Therefore accurate travel journey time will help professionals know what bus to take and when so they can spend as little time traveling as possible. 
+
+**An Older Person's needs/goals:** Technology is hard if you are not used to using it. Therefore it is important to make the UI easy to use and read. An older person might use the bus to get into town to have coffee with a friend or to get to the local Tesco for their weekly food shop. Designing the interface with them in mind means that the use of easy to read fonts and a logical display of features is very important. The time accuracy is also important because an older person would not want to wait a long time at a bus stop if there is no place to sit down. 
+
+**A Tourist's needs/goals:** A Tourist will have no knowledge of the city. So developing an app that will help them use the bus to safely and reliably arrive at their destinations is of upmost importance. Being able to select well-known tourist spot from a list and having the app generate the best route based on their location will allow them to navigate the city with ease.   
+
+These users are all very different but their specific needs and goals will benefit anyone using the app. 
+
 The diagram below shows the first steps a customer might look for when first using the application based on these stories. 
 
