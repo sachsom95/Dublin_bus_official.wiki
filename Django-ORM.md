@@ -56,3 +56,4 @@ Now run the migration command to commit the SQL query
 ```
 python manage.py migrate
 ```
+The beauty of migrations is that we don't need to write complicated SQL commands to modify the database and we can rely on it to do any modifications.
