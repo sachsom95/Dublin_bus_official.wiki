@@ -9,3 +9,7 @@ This page will be used as an index for all the imports we will use or know about
 
 3. `from django.shortcuts import render` <br>
     used to serve the template using the render command
+
+4. `from django.db import models`<br>
+    used in `models.py` for creation of model classes for db
+
