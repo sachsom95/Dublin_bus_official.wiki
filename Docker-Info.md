@@ -49,3 +49,5 @@ Docker Compose is automatically downloaded with the Docker Desktop!
 
 https://www.youtube.com/watch?v=KaSJMDo-aPs - basic video explaining django and docker 
 https://www.codingforentrepreneurs.com/blog/django-on-docker-a-simple-introduction - blog post on how to do this
+
+#Deploying with Docker
