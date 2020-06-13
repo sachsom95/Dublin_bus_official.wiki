@@ -22,6 +22,7 @@ class Post(models.Model):
 3. title will be a field in our table Post with a character field of length 100
 4. content will be a text field for our blog post which is of undefined length since we don't know how long we will type
 5. The author will be a text field that stores the author of the post. The author is actually the users in our app so we will import the user class from `from django.contrib.auth.models import User` and will have one to many relations. Since one user can author many posts. So we set the Foreign key with the table being the User. we put cascade action for deletion ie if the user is deleted we delete the author as well. But we will not delete the user if we delete the post.
+6. Notice that in date_posted we passed in default value a reference to function and not the function itself as we need to call the function when we make an instance later
 
 <h3> Making the DB </h3>
 So we talked earlier about the migrations. If we need to do changes we need to go to terminal and use the migrations command.
@@ -135,7 +136,33 @@ I.e. If you want to run some code depending on whether a single object can be fo
 [Source in stackoverflow](https://stackoverflow.com/questions/3221938/difference-between-djangos-filter-and-get-methods)
 
 
+<h3> Insert data via CLI </h3>
+To add elements we use `variable = Class_name(attribute = 'data')`
+```
+post_data = Post(title='Blog1', content='test content', author =instance_of_user)
+```
+Now to save it do
+```
+post_data.save()
+
+```
+Note for author we need an instance of the user 
+
+<h3> __str__ method </h3>
+When we used cli to access Post class it was not discriptive we can use the __str__ method to make it more descriptive.
+
+```python
+class Post(models.Model):
+    title = models.CharField(max_length = 100)
+    content = models.TextField()
+    date_posted = models.DateTimeField(default= timezone.now)
+    author = models.ForeignKey(User,on_delete=models.CASCADE)
 
 
+    def __str__(self):
+        return self.title
+```
+
+TO be continued 25
 
 
