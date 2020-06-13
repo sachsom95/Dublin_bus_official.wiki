@@ -8,6 +8,8 @@ Each container does one thing, and does that one thing well.
 
 Containers can talk to each other using networking - if the containers are on the same network they can talk to each other. 
 
+Each container has its own unique IP address, which means you can find it in the network by using the command 'dig' with the network alias of the container (like if the container was called 'app', using 'dig app' would return that container's IP.  
+
 # VM's vs Containers 
 Containers are lightweight and can boot up quickly. They are an abstraction at the app layer that packages code and dependancies together. Multiple containers can run on the same machine and can handle multiple applications. 
 
@@ -33,3 +35,11 @@ In order to build an app you need to make a Dockerfile which is a text based scr
 
 #Container Volumes 
 These are used to persist the data from one container to the next. "Volumes provide the ability to connect specific filesystem paths of the container back to the host machine". "By creating a volume and attaching (often called "mounting") it to the directory the data is stored in, we can persist the data."
+
+#Docker Compose 
+This is a tool to define and share multi-container applications. 
+Docker Compose is automatically downloaded with the Docker Desktop! 
+
+# Can you use Docker with Django?? 
+https://www.youtube.com/watch?v=KaSJMDo-aPs - basic video explaining django and docker 
+https://www.codingforentrepreneurs.com/blog/django-on-docker-a-simple-introduction - blog post on how to do this
