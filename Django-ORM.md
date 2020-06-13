@@ -57,3 +57,84 @@ Now run the migration command to commit the SQL query
 python manage.py migrate
 ```
 The beauty of migrations is that we don't need to write complicated SQL commands to modify the database and we can rely on it to do any modifications.
+
+<h3> Interactive session </h3>
+An interactive Python shell can be called on to interact with the models we have created by running the command in terminal:
+
+```python
+python manage.py shell
+```
+
+This launches a python prompt and lets us work with the Django objects. So based on our above example we can first import Post class and User class for that we run
+
+```python
+from blog.models import Post
+from django.contrib.auth.models import User
+```
+
+<h3> ORM Based Queries </h3>
+
+Now that we have made the imports as mentioned above we can do some ORM based queries assume we have some stuff already in the database like the users we created on the admin page.
+For most queries we follow the following structure
+```
+class_name.objects.function()
+```
+
+1. **all()**<br>
+To get all users from User class use
+```
+User.objects.all()
+```
+we get a query set with all results
+
+2. **first()/last()**<br>
+To get the first or last result of query set use first()/last()
+```
+User.objects.first()
+```
+3. **filter()**<br>
+The filter method can be used to filter queries 
+```
+User.objects.filter(username='sachinsoman')
+```
+Depending on the type of filter used we may get a single result or multiple results. On this query, we can use first() and last()
+We can store the result in a variable as well and even use the variable to see all the attributes it stores like
+```
+x =User.objects.filter(username='sachinsoman')
+x.id
+x.pk
+```
+here we stored result in x and did x.id to retrieve the id or used x.pk to get the primary key of the query.
+4. **get()**<br>
+we can use get command to get particular results like
+```
+x = User.objects.get(id=1)
+```
+Here we get a query with id = 1 
+
+**Note: Difference between filter() and get()**<br>
+
+Basically use get() when you want to get a single unique object, and filter() when you want to get all objects that match your lookup parameters.
+Also, on a side note, assuming pol is not available:
+
+```python
+if mymodel=model.objects.get(name='pol').exists()==False:
+   print "Pol does not exist"
+```
+you will get: AttributeError: 'Model' object has no attribute 'exists' but
+
+```python
+if mymodel=model.objects.filter(name='pol').exists()==False:
+   print "Pol does not exist"
+```
+
+you will get: Pol does not exist.
+
+I.e. If you want to run some code depending on whether a single object can be found, use the filter. For some reason exists() works on QuerySet but not the specific object returned with get.<br>
+[Source in stackoverflow](https://stackoverflow.com/questions/3221938/difference-between-djangos-filter-and-get-methods)
+
+
+
+
+
+
