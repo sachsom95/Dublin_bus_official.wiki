@@ -41,5 +41,11 @@ This is a tool to define and share multi-container applications.
 Docker Compose is automatically downloaded with the Docker Desktop! 
 
 # Can you use Docker with Django?? 
+
+* Yes! Long story short is that these two tools are very easy to use together. 
+* In the Django environment in terminal, do the command 'touch Dockerfile' to create the file with the instructions that makes the container image. Open up the Dockerfile to edit it, and type in any instructions needed. 
+* Once that is done you can create the image using the 'Docker build' command. 
+* You can define what port to listen on etc ('docker run -it -p 80:8888 name-of-image') 
+
 https://www.youtube.com/watch?v=KaSJMDo-aPs - basic video explaining django and docker 
 https://www.codingforentrepreneurs.com/blog/django-on-docker-a-simple-introduction - blog post on how to do this
