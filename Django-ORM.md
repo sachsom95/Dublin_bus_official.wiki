@@ -104,7 +104,8 @@ x =User.objects.filter(username='sachinsoman')
 x.id
 x.pk
 ```
-here we stored result in x and did x.id to retrieve the id or used x.pk to get the primary key of the query.
+here we stored results in x and did x.id to retrieve the id or used x.pk to get the primary key of the query.
+
 4. **get()**<br>
 we can use get command to get particular results like
 ```
