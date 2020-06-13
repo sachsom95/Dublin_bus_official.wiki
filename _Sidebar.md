@@ -10,3 +10,4 @@
 10. [Template inheritance](https://github.com/sachsom95/Dublin_bus_official/wiki/Template-Inheritance#-inheritance-)
 11. [Static file linking](https://github.com/sachsom95/Dublin_bus_official/wiki/Linking-Static-Files)
 12. [Admin page](https://github.com/sachsom95/Dublin_bus_official/wiki/Django-Admin#-admin-page-)
+13. [Django ORM](https://github.com/sachsom95/Dublin_bus_official/wiki/Django-ORM#-orm-based-database-)
