@@ -8,7 +8,10 @@ Each container does one thing, and does that one thing well.
 
 Containers can talk to each other using networking - if the containers are on the same network they can talk to each other. 
 
-Each container has its own unique IP address, which means you can find it in the network by using the command 'dig' with the network alias of the container (like if the container was called 'app', using 'dig app' would return that container's IP.  
+Each container has its own unique IP address, which means you can find it in the network by using the command 'dig' with the network alias of the container (like if the container was called 'app', using 'dig app' would return that container's IP. 
+Containers only live as long as the process inside it, so if the web server crashes, the container stops.
+
+Containers are not meant to run an OS, just instances of applications, processes, databases etc.     
 
 # VM's vs Containers 
 Containers are lightweight and can boot up quickly. They are an abstraction at the app layer that packages code and dependancies together. Multiple containers can run on the same machine and can handle multiple applications. 
@@ -32,9 +35,11 @@ https://www.docker.com/get-started
 
 #Dockerfile 
 In order to build an app you need to make a Dockerfile which is a text based script of instructions that creates the container image. The Dockerfile will have no extensions. 
+Dockerfiles are written in an Instruction - argument framework. So on the left side of the document in all caps is the instruction followed by what you want to pass to that instruction. Example: RUN pip install flask. All dockerflies must start with a FROM instruction that specifies a base OS or another image. (FROM ubuntu)  
 
 #Container Volumes 
 These are used to persist the data from one container to the next. "Volumes provide the ability to connect specific filesystem paths of the container back to the host machine". "By creating a volume and attaching (often called "mounting") it to the directory the data is stored in, we can persist the data."
+Otherwise, when you delete a container, all the data that has been created in that instance will be deleted!! 
 
 #Docker Compose 
 This is a tool to define and share multi-container applications. 
@@ -51,3 +56,18 @@ https://www.youtube.com/watch?v=KaSJMDo-aPs - basic video explaining django and 
 https://www.codingforentrepreneurs.com/blog/django-on-docker-a-simple-introduction - blog post on how to do this
 
 #Deploying with Docker
+
+#Some commands 
+**docker ps**  This will list all of the running containers 
+**docker ps -a** This will list all of the containers, both running and stopped. 
+**docker stop container-name** This will stop a specific container from running, which allows it to then be removed. 
+**docker rm container-name** will remove the container permanently. 
+**docker rmi image** removes the image, but all containers using the image must be stopped and deleted. 
+**docker run image** this will run a container with the image process inside it 
+**docker run -d image** this will run the container in the background mode (-d = detached) 
+**docker attach container-id-or-name** this will bring the container back to the front 
+**docker pull image-name** this will pull an image 
+**docker run -name container-name-you-want image-name** This will name a container and put the image you choose inside it
+**docker run -it** runs the container in an interactive mode, -i, but also allows for it to show terminal outputs, -t.
+**docker inspect container-name** This will show the specs for a given container 
+ 
