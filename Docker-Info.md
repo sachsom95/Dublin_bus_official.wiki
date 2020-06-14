@@ -55,19 +55,18 @@ Docker Compose is automatically downloaded with the Docker Desktop!
 https://www.youtube.com/watch?v=KaSJMDo-aPs - basic video explaining django and docker 
 https://www.codingforentrepreneurs.com/blog/django-on-docker-a-simple-introduction - blog post on how to do this
 
-#Deploying with Docker
+# Deploying with Docker
 
-#Some commands 
-**docker ps**  This will list all of the running containers 
-**docker ps -a** This will list all of the containers, both running and stopped. 
-**docker stop container-name** This will stop a specific container from running, which allows it to then be removed. 
-**docker rm container-name** will remove the container permanently. 
-**docker rmi image** removes the image, but all containers using the image must be stopped and deleted. 
-**docker run image** this will run a container with the image process inside it 
-**docker run -d image** this will run the container in the background mode (-d = detached) 
-**docker attach container-id-or-name** this will bring the container back to the front 
-**docker pull image-name** this will pull an image 
-**docker run -name container-name-you-want image-name** This will name a container and put the image you choose inside it
-**docker run -it** runs the container in an interactive mode, -i, but also allows for it to show terminal outputs, -t.
-**docker inspect container-name** This will show the specs for a given container 
- 
+# Some commands 
+* **docker ps**  This will list all of the running containers 
+* **docker ps -a** This will list all of the containers, both running and stopped. 
+* **docker stop container-name** This will stop a specific container from running, which allows it to then be removed. 
+* **docker rm container-name** will remove the container permanently. 
+* **docker rmi image** removes the image, but all containers using the image must be stopped and deleted. 
+* **docker run image** this will run a container with the image process inside it 
+* **docker run -d image** this will run the container in the background mode (-d = detached) 
+* **docker attach container-id-or-name** this will bring the container back to the front 
+* **docker pull image-name** this will pull an image 
+* **docker run -name container-name-you-want image-name** This will name a container and put the image you choose inside it
+* **docker run -it** runs the container in an interactive mode, -i, but also allows for it to show terminal outputs, -t.
+* **docker inspect container-name** This will show the specs for a given container 
