@@ -61,6 +61,7 @@ https://www.youtube.com/watch?v=KaSJMDo-aPs - basic video explaining django and 
 https://www.codingforentrepreneurs.com/blog/django-on-docker-a-simple-introduction - blog post on how to do this
 
 # Deploying with Docker
+https://medium.com/@habibridho/docker-as-deployment-tools-5a6de294a5ff
 Use docker compose to link all of the containers together. 
 
 <img width="895" alt="Screen Shot 2020-06-14 at 2 42 21 PM" src="https://user-images.githubusercontent.com/54979804/84594952-49acd600-ae4d-11ea-8253-973c2f66c6bc.png">
