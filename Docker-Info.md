@@ -64,6 +64,8 @@ https://www.codingforentrepreneurs.com/blog/django-on-docker-a-simple-introducti
 https://medium.com/@habibridho/docker-as-deployment-tools-5a6de294a5ff
 Use docker compose to link all of the containers together. 
 
+You can use something called "Docker Swarm" in addition to docker compose to deploy the app! There are other technologies available to help with this too.  
+
 <img width="895" alt="Screen Shot 2020-06-14 at 2 42 21 PM" src="https://user-images.githubusercontent.com/54979804/84594952-49acd600-ae4d-11ea-8253-973c2f66c6bc.png">
 
 
