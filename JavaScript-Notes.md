@@ -72,7 +72,6 @@ Here we used a term called defer. Async and defer means that the script loading 
 ```
 async doesn't guarantee in what order the scripts will be downloaded and run. So it may download script2 first and run it before downloading jquery.js. This means if script2.js was dependent on some stuff from jquery.js it will throw an error as script2.js ran before jquery.js was loaded. 
 
-2. `defer` means that the script will be downloaded without preventing render of HTML. But the scripts will be downloaded in order in which it was read and the execution of the script will happen once the complete scripts have been downloaded. This means if there are scripts that have dependencies all the scripts will be loaded before execution preventing an error.
+2. `defer` means that the script will be downloaded without preventing render of HTML. But the scripts will be downloaded in order in which it was read and the execution of the script will happen once the complete scripts have been downloaded and DOM is created. This means if there are scripts that have dependencies all the scripts will be loaded before execution preventing an error.
 
-So if you have scripts that are independent of dependencies and must execute immediately use `async` else use `defer` 
- 
+So if you have scripts that are independent of dependencies and must execute immediately use `async` else if complete loading of all scripts and DOM is required use defer 
