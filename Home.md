@@ -7,6 +7,9 @@ Use this wiki to Make notes or documentation for other Collaborators. You may al
 
 * [Templates](https://github.com/sachsom95/Dublin_bus_official/wiki/Django-Templating#-templates-)
 
+### JavaScript
+* [JavaScript Intro](https://github.com/sachsom95/Dublin_bus_official/wiki/JavaScript-Notes#-adding-js-to-website-)
+* [Async and Defer](https://github.com/sachsom95/Dublin_bus_official/wiki/JavaScript-Notes#-adding-js-to-website-)
 
 ###  Databases
 
