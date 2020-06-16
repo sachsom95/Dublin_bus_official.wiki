@@ -1,0 +1,1 @@
+Unlike flask where we needed to use the WTF library for user authentication which was quite an intensive task. Django, as we saw earlier had already created an admin page for us we will just extend it.
