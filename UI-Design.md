@@ -79,3 +79,4 @@ The next steps in the design are to:
 * improve the navigation bar in mobile view
 * continue improve the appearance of the journey planner and the login page
 * Add some functionality with jquery for filling out the forms 
+* fix spacing issues with the layout so that it is more compact while being easy to use and read! 
