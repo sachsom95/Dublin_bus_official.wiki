@@ -73,6 +73,7 @@ Below are some screen shots of the improved UI and the design progress over an a
 <img width="1344" alt="Screen Shot 2020-06-18 at 12 27 28 PM" src="https://user-images.githubusercontent.com/54979804/85048689-9402bf80-b18b-11ea-9062-261d33fd1254.png">
 <img width="1193" alt="Screen Shot 2020-06-18 at 5 36 47 PM" src="https://user-images.githubusercontent.com/54979804/85048697-982edd00-b18b-11ea-9ceb-2d3bbbd2ad19.png">
 <img width="1180" alt="Screen Shot 2020-06-18 at 3 56 20 PM" src="https://user-images.githubusercontent.com/54979804/85048704-99600a00-b18b-11ea-9046-b7ec5a14cf11.png">
+<img width="1188" alt="Screen Shot 2020-06-18 at 5 54 22 PM" src="https://user-images.githubusercontent.com/54979804/85049600-c82ab000-b18c-11ea-9ec3-d846539b2ae1.png">
 
 The next steps in the design are to:
 * properly implement the date time picker 
