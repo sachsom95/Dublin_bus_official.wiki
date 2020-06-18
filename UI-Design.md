@@ -57,3 +57,25 @@ These users are all very different but their specific needs and goals will benef
 The diagram below shows the first steps a customer might look for when first using the application based on these stories. 
 
 <img width="608" alt="Screen Shot 2020-06-12 at 6 35 13 PM" src="https://user-images.githubusercontent.com/54979804/84530859-835dcf80-acdb-11ea-96ba-cdf8bbdc627b.png">
+
+# Thursday June 15th 
+# Changing the UI for improved functionality
+After some group feedback I decided to edit the UI to be more reflective of the groups current functionality goals. Since we are only aiming at the moment for the minimum viable product, I have adjusted the design as follows: 
+* Reduced imputes to only reflect from, to, and time and date 
+* Removed background image to improve journey planner readability. 
+* Edited the navigation bar to reflect fewer links 
+* created a time and date picker (still not working quite yet, more research into jquery is necessary!) 
+* the login link in the navigation takes the user to a login page, which currently does not have functionality but has the initial UI design of what it would look like. 
+* templates are working to carry the navigation bar and the footer from page to page correctly. 
+* templating language is of standard quality. 
+
+Below are some screen shots of the improved UI and the design progress over an afternoon. I have also included the initial design for the login page. 
+<img width="1344" alt="Screen Shot 2020-06-18 at 12 27 28 PM" src="https://user-images.githubusercontent.com/54979804/85048689-9402bf80-b18b-11ea-9062-261d33fd1254.png">
+<img width="1193" alt="Screen Shot 2020-06-18 at 5 36 47 PM" src="https://user-images.githubusercontent.com/54979804/85048697-982edd00-b18b-11ea-9ceb-2d3bbbd2ad19.png">
+<img width="1180" alt="Screen Shot 2020-06-18 at 3 56 20 PM" src="https://user-images.githubusercontent.com/54979804/85048704-99600a00-b18b-11ea-9046-b7ec5a14cf11.png">
+
+The next steps in the design are to:
+* properly implement the date time picker 
+* improve the navigation bar in mobile view
+* continue improve the appearance of the journey planner and the login page
+* Add some functionality with jquery for filling out the forms 
