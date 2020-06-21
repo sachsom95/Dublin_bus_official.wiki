@@ -12,9 +12,6 @@
 12. [Admin page](https://github.com/sachsom95/Dublin_bus_official/wiki/Django-Admin#-admin-page-)
 13. [Django ORM](https://github.com/sachsom95/Dublin_bus_official/wiki/Django-ORM#-orm-based-database-)
 14. [Making DB](https://github.com/sachsom95/Dublin_bus_official/wiki/Django-ORM#-making-the-db-)
-15. 
-16. 
-17. 
-18.
-19.
-20.
+15. [ORM based queries](https://github.com/sachsom95/Dublin_bus_official/wiki/Django-ORM#-orm-based-queries-)
+16. [Django Model set](https://github.com/sachsom95/Dublin_bus_official/wiki/Django-ORM#-django-model_set-)
+17. [Use of ORM DB with Django](https://github.com/sachsom95/Dublin_bus_official/wiki/Django-ORM#-use-of-db-in-django-)
