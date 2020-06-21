@@ -11,3 +11,10 @@
 11. [Static file linking](https://github.com/sachsom95/Dublin_bus_official/wiki/Linking-Static-Files)
 12. [Admin page](https://github.com/sachsom95/Dublin_bus_official/wiki/Django-Admin#-admin-page-)
 13. [Django ORM](https://github.com/sachsom95/Dublin_bus_official/wiki/Django-ORM#-orm-based-database-)
+14. [Making DB](https://github.com/sachsom95/Dublin_bus_official/wiki/Django-ORM#-making-the-db-)
+15. 
+16. 
+17. 
+18.
+19.
+20.
