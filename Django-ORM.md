@@ -137,32 +137,51 @@ I.e. If you want to run some code depending on whether a single object can be fo
 
 
 <h3> Insert data via CLI </h3>
+
 To add elements we use `variable = Class_name(attribute = 'data')`
+
 ```
 post_data = Post(title='Blog1', content='test content', author =instance_of_user)
 ```
+
 Now to save it do
+
 ```
 post_data.save()
 
 ```
-Note for author we need an instance of the user 
+
+Note for thr author we need an instance of the user 
 
 <h3> __str__ method </h3>
-When we used cli to access Post class it was not discriptive we can use the __str__ method to make it more descriptive.
+When we used CLI to access Post class it was not descriptive we can use the __str__ method to make it more descriptive.
 
-```python
-class Post(models.Model):
-    title = models.CharField(max_length = 100)
-    content = models.TextField()
-    date_posted = models.DateTimeField(default= timezone.now)
-    author = models.ForeignKey(User,on_delete=models.CASCADE)
+<img width="100%" alt="Screenshot 2020-06-21 at 14 32 32" src="https://user-images.githubusercontent.com/55349036/85225906-4032e900-b3cc-11ea-9a52-79fc93aeb2ff.png">
 
+So we can see that the title has been printed when we call the object.
 
-    def __str__(self):
-        return self.title
+An important example I to see is based on the documentation of Django for one to many relations [docs](https://docs.djangoproject.com/en/dev/ref/models/fields/#database-representation).
+
+see this example 
+
 ```
+post_2 = Post(title="blog 2" , content ="second post" , author_id = user.id)
+```
+Previously in last parameter, we used `author = user` but here we use `author_id = user.id` where did author_id come from?. Since we are having a foreign key that references the class User. Django automatically appends _id to the field so we can use both author and author_id both can be used.
 
-TO be continued 25
 
+<h3> Django .model_set </h3>
 
+So let's say in our example above we had a many to one relationship where one user can author many books. We want to retrieve all the posts by a particular user. One way to do that is by using the filter method on Post model by author name. However, Django adds an additional query set to the User model and naming convention for this is `x.model_set` where x is an instance of user and 'model' in model_set for the Model to which we associate so here we say `user.Post_set` where user = User.objects.filter(username='sachinsoman'). And we get all the post associated with that particular user. This is not particular to User class its basically a reverse lookup
+
+[Read this](https://tekshinobi.com/_set-meaning-in-django-many-to-many-relationship/)
+
+Also, look at the following example
+
+```
+user.post_set.create(title= "blog 4" ,content = "new way")
+
+```
+Here we didn't have to add the author as Django already knows which author we are referring to also we didn't have to use .save() it was directly added to database.
+
+<h3>
