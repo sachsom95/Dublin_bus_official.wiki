@@ -224,7 +224,7 @@ Here we hardcoded the post and passed it to our templates now we will modify it 
 
 Note that some python linters may show errors use flake8.
 
-```
+```python
 from django.shortcuts import render
 from .models import Post
 
@@ -243,3 +243,23 @@ def about(request):
     return render(request,'blog/About.html',{'title':'about'})
 ```
 Notice that I imported the Post since it's in current directory use relative path.  Then in context we use `Post.objects.all()`
+
+
+<h3> Adding models to admin page </h3>
+
+For our Model to be visible in admin page we must first register the model. To do the registration we need to go to the apps `admin.py` remember only go to the apps admin.py, not the projects admin.py.
+
+```python
+
+from django.contrib import admin
+
+# Register your models here.
+from .models import Post
+admin.site.register(Post)
+
+```
+so first import our model here then type `admin.site.register(Post)`.
+
+If we go and look at admin page we see the post model and we can modify it. SO powerfull
+
+<img width="1440" alt="Screenshot 2020-06-21 at 16 08 09" src="https://user-images.githubusercontent.com/55349036/85228118-69a64180-b3d9-11ea-8150-c9692ee12c09.png">
