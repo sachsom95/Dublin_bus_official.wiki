@@ -20,7 +20,7 @@ Our first order of operation must be the registration of app so go to our projec
 
 <img width="320" alt="Screenshot 2020-06-21 at 20 26 13" src="https://user-images.githubusercontent.com/55349036/85233356-763c9100-b3fd-11ea-894c-3b08afba5f87.png">
 
-Now go open our apps views.py we will create a view for our registration page but before that, if we are to make our own page for forms it will be really difficult and even in flask when we were using the WTF forms it was a lot of work but Django has an implimentation of the forms in form of classes and we can use it. For us right now we are trying to make a registration page where users can come in and register and Django already has user registration form class implemented. These classes will be converted to HTML its similar to the ORM where we make a database class and Django makes the necessary SQL statements.
+Now go open our apps views.py we will create a view for our registration page but before that, if we are to make our own page for forms it will be really difficult and even in flask when we were using the WTF forms it was a lot of work but Django has an implementation of the forms in form of classes and we can use it. For us right now we are trying to make a registration page where users can come in and register and Django already has user registration form class implemented. These classes will be converted to HTML its similar to the ORM where we make a database class and Django makes the necessary SQL statements.
 
 for this we need to make an import 
 
@@ -39,6 +39,9 @@ def register(request):
     form = UserCreationForm()
     return render(request,'users/register.html',{'form':form})
 ```
+
+<h3> Form </h3>
+
 so here we render an Html from user/register.html which we will make and we pass a context dictionary with keyword 
 form and we pass in the form instance into it.
 
@@ -58,6 +61,11 @@ Now let's make a template folder in our users app and as per Django convention, 
         <div class = "form-group">
             <button class="btn btn-outline-info" type="submit">Sign Up</button>
         </div>
+        <div class="border-top pt-3">
+            <small class="text-muted">Already Have an Account?
+                <a class = "ml-2" href="#">Sign In</a>
+            </small>
+        </div>
     </form>
     <div class="border-top pt-3">
         <small class="text-muted">Already Have an Account?
@@ -71,3 +79,28 @@ Now let's make a template folder in our users app and as per Django convention, 
 So inside the div, we have a special variable called `csrf token` this is a security token called Cross-Site Request Forgery token which prevents security vulnerabilities and Django needs this for the forms to work.
 After the token is passed we create a fieldset to group related stuff in our form and then pass in the form class and Django creates the forms. Now we make a submit button. Then add a bit more bootstrap and functionality of the website
 
+<h3> Linking of form </h3>
+
+In our blog app we made our own `urls.py` as we had multiple pages inside the app. However this app we will have a /register link so we can put this directly in our Django_project urls.py. 
+
+```python
+from django.contrib import admin
+from django.urls import path,include
+# register user app
+from users import views as user_views
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('register',user_views.register,name='register'),
+    path('',include('blog.urls')),
+]
+```
+
+Here we need to import the views from users and rename the views as we have several views and add path 
+
+```
+path('register',user_views.register,name='register')
+```
+
+Now run the server and look at the register link. We see a form albeit not the cleanest form created. The major issue with the form right now is that it's basically a single line warped. One way to improve is to make each section of the form into a paragraph for this we modify our `{% form %}` to be `{{ form.as_p }}`. Now we can improve form using styling.
+ 
