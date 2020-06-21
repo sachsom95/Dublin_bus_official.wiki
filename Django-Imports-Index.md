@@ -13,3 +13,5 @@ This page will be used as an index for all the imports we will use or know about
 4. `from django.db import models`<br>
     used in `models.py` for creation of model classes for db
 
+5. `from django.contrib.auth.forms import UserCreationForm`<br>
+    used to import the user registration forms which can make registration forms
