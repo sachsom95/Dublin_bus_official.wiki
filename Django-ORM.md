@@ -182,6 +182,64 @@ Also, look at the following example
 user.post_set.create(title= "blog 4" ,content = "new way")
 
 ```
-Here we didn't have to add the author as Django already knows which author we are referring to also we didn't have to use .save() it was directly added to database.
+Here we didn't have to add the author as Django already knows which author we are referring to also we didn't have to use .save() it was directly added to the database.
 
-<h3>
+<h3> Use of db in Django </h3>
+
+Now that we have made a post database we can go back to our old example in views.py where we had something like this
+
+```python
+
+from django.shortcuts import render
+# Dummy data
+posts =[
+    {'author':'sachin',
+     'title':'Blog post1',
+     'content':'First post content',
+     'date_posted':'August 28, 2018'},
+    {'author':'soman',
+     'title':'Blog post2',
+     'content':'First post content',
+     'date_posted':'August 28, 2018'}
+]
+
+
+# Create your views here.
+
+def home(request):
+
+    context = {
+        'post': posts,
+         'title': 'Home'
+    }
+
+
+    return render(request,'blog/home.html',context)
+
+def about(request):
+    return render(request,'blog/About.html',{'title':'about'})
+```
+
+Here we hardcoded the post and passed it to our templates now we will modify it to have the database to pass in the data.
+
+Note that some python linters may show errors use flake8.
+
+```
+from django.shortcuts import render
+from .models import Post
+
+
+# Create your views here.
+
+def home(request):
+
+    context = {
+        'post': Post.objects.all()
+         
+    }
+    return render(request,'blog/home.html',context)
+
+def about(request):
+    return render(request,'blog/About.html',{'title':'about'})
+```
+Notice that I imported the Post since it's in current directory use relative path.  Then in context we use `Post.objects.all()`
