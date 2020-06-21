@@ -15,3 +15,6 @@ This page will be used as an index for all the imports we will use or know about
 
 5. `from django.contrib.auth.forms import UserCreationForm`<br>
     used to import the user registration forms which can make registration forms
+
+6. `from django.contrib import messages`<br>
+    used to create messages in webpage similar to a toast but not like a toast
