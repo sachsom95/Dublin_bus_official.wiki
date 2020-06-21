@@ -22,4 +22,52 @@ Our first order of operation must be the registration of app so go to our projec
 
 Now go open our apps views.py we will create a view for our registration page but before that, if we are to make our own page for forms it will be really difficult and even in flask when we were using the WTF forms it was a lot of work but Django has an implimentation of the forms in form of classes and we can use it. For us right now we are trying to make a registration page where users can come in and register and Django already has user registration form class implemented. These classes will be converted to HTML its similar to the ORM where we make a database class and Django makes the necessary SQL statements.
 
+for this we need to make an import 
+
+```python
+from django.contrib.auth.forms import UserCreationForm
+```
+Now we create an instance of the form by calling the `UserCreationForm` class and in register function, we created like this
+
+```python
+
+from django.shortcuts import render
+from django.contrib.auth.forms import UserCreationForm
+
+# Create your views here.
+def register(request):
+    form = UserCreationForm()
+    return render(request,'users/register.html',{'form':form})
+```
+so here we render an Html from user/register.html which we will make and we pass a context dictionary with keyword 
+form and we pass in the form instance into it.
+
+Now let's make a template folder in our users app and as per Django convention, it will be `Django_project/users/templates/users/register.html`. Now that we made the file i'll copy the code from out about.html file in out blog project which extends the bus/base.html. So we can have inheritance happening between different apps as well.
+
+```html
+{% extends "blog/base.html" %}
+{% block content %}
+
+<div class = "content-section">
+    <form method="POST">
+        {% csrf_token %}
+        <fieldset class="form-group">
+            <legend class="border-bottom mb-4"> Join Today</legend>
+            {{ form }}
+        </fieldset>
+        <div class = "form-group">
+            <button class="btn btn-outline-info" type="submit">Sign Up</button>
+        </div>
+    </form>
+    <div class="border-top pt-3">
+        <small class="text-muted">Already Have an Account?
+            <a class = "ml-2" href="#">Sign In</a>
+        </small>
+    </div>
+</div>
+
+{% endblock content%}
+```
+So inside the div, we have a special variable called `csrf token` this is a security token called Cross-Site Request Forgery token which prevents security vulnerabilities and Django needs this for the forms to work.
+After the token is passed we create a fieldset to group related stuff in our form and then pass in the form class and Django creates the forms. Now we make a submit button. Then add a bit more bootstrap and functionality of the website
 
