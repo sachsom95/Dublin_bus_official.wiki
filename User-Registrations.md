@@ -104,3 +104,80 @@ path('register',user_views.register,name='register')
 
 Now run the server and look at the register link. We see a form albeit not the cleanest form created. The major issue with the form right now is that it's basically a single line warped. One way to improve is to make each section of the form into a paragraph for this we modify our `{% form %}` to be `{{ form.as_p }}`. Now we can improve form using styling.
  
+<h3> Submitting form </h3>
+
+Now if we press the submit form it doesn't do anything this is because if we go back to the users/view there we simply made a form and rendered it. HTTP has several types of request and we need to do a POST request. But since we didn't specify anything the form just did a POST request back to our registration link. So in our views we need to create a conditional for GET and POST request, If we get a POST request we will need to specify where to dump the data and if we get a GET request we will have the page with the form rendered.
+
+so we create the following code 
+
+```python
+
+from django.shortcuts import render
+from django.contrib.auth.forms import UserCreationForm
+
+# Create your views here.
+def register(request):
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            username = form.cleaned_data.get('username')
+    else:
+        form = UserCreationForm()
+    return render(request,'users/register.html',{'form':form})
+```
+
+we say if the request method is a type POST then pass the form object with the request.POST. After that use Djangos `cleaned_data.get` to filter and get 'username'. Now let's say we are successful we need to send the user back to the front page and maybe show a message that registration was successful. Which will disappear when the user refreshes the page.
+
+for this, we need to import a library called messages from `from django.contrib import messages`. There are multiple types of messages
+
+1. messages.debug
+2. messages.success
+3. messages.info
+4. messages.warning
+5. messages.error
+
+we will use messages.success. So we will create a message by using `messages.success(request, "Account created for".format(username))` and then redirect the user for this we will need to import the redirect module from 
+`from django.shortcuts import redirect`. Now that we implemented the redirect we need to put the message into our html for that we need to modify the templates. So we want to modify our base template as we want the alerts to be visible everywhere so we go back to our blog template and modify as follows.
+
+```html
+
+       <div class="col-md-8">
+          {% if messages %}
+              {% for messages in messages %}
+                  <div class = "alert alert-{{ messages.tags }}">
+                    {{ messages }}
+                  </div>
+              {% endfor %}
+          {% endif %}
+          {% block content %}{% endblock %}
+        </div>
+```
+
+so first we use an if condition to check if a message was passed if so we have a div class with bootstrap alert
+and since the Django alert matches with bootstrap alerts we can use the message tag with bootstrap that is why we have `{{ message.tags }}`. So if we have a success message the bootstrap class becomes alert-success. But how come message is known to our template. well Django does some backend ops which help in identifying it.
+
+```python
+
+from django.shortcuts import render, redirect
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib import messages
+# Create your views here.
+def register(request):
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            username = form.cleaned_data.get('username')
+            messages.success(request,f"Account created for{username}")
+            return redirect('blog-home')
+
+    else:
+        form = UserCreationForm()
+    return render(request,'users/register.html',{'form':form})
+```
+
+Now in our page if we entered anything wrong we won't have the fields removed this is because if we look at code if there was a POST then the form will have request.POST argument passed which is rendered and not the form without the argument hence the fields won't be cleaned a good thing.
+
+TO be continued 30
+
+
+
