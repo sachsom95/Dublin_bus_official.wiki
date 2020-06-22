@@ -177,7 +177,74 @@ def register(request):
 
 Now in our page if we entered anything wrong we won't have the fields removed this is because if we look at code if there was a POST then the form will have request.POST argument passed which is rendered and not the form without the argument hence the fields won't be cleaned a good thing.
 
-TO be continued 30
+We can save data using `form_instance.save()`. Now if we run the server and create a new user and check admin page and go to Users we can see that we have added the user but we don't have a field called email. So a way to add additional functionality is to inherit form and create a new form class.
 
+<h3> Form inheritance </h3>
+
+Create a python file in users app directory with name `forms.py`. There type the following code.
+
+```python
+
+from django import forms
+from django.contrib.auth.models import User
+from django.contrib.auth.forms import UserCreationForm
+
+
+class UserRegisterForm(UserCreationForm):
+    email = forms.EmailField()
+
+    class Meta:
+        model = User
+        fields = ['username' ,'email','password1','password2']
+```
+
+First, we import forms, then we import the User model and then UserCreationForm. Next, we create a class which inherits from UserCreationForm and put an email form. Next, we need to make a class called Meta. The class meta is used to store configurations. The model will tell what ORM model we will interact with. And fields will describe the fields we will use and the order in which it will be used. Now go back to our users view.py and modify as follows
+
+```python
+
+from django.shortcuts import render, redirect
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib import messages
+from .forms import UserRegisterForm 
+# Create your views here.
+def register(request):
+    if request.method == 'POST':
+        form = UserRegisterForm(request.POST)
+        if form.is_valid():
+            form.save()
+            username = form.cleaned_data.get('username')
+            messages.success(request,f"Account created for{username}")
+            return redirect('blog-home')
+
+    else:
+        form = UserRegisterForm()
+    return render(request,'users/register.html',{'form':form})
+
+```
+We imported our new forms then used 'UserRegisterForm' to make the forms. Run the server to test it.
+
+<h3> Making forms better </h3>
+
+Our form still looks pretty bad for this we will use a third-party application called `CRISPY FORMS`. Which will style forms in bootstrap form. So first do `pip install django-crispy-forms`. After this we need to tell Django that this is an installed app so go to the django projects `settings.py`.
+
+```python
+
+INSTALLED_APPS = [
+    'blog.apps.BlogConfig',
+    'crispy_forms',
+    'users.apps.UsersConfig',
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+]
+
+```
+
+Now crispy forms defaults to bootstrap 2 but bs2 is outdated so we need to make it choose bootstrap 4 for that we need to add some stuff to `settings.py` at the end add the lines `CRISPY_TEMPLATE_PACK = 'bootstrap4'`. 
+
+```html
 
 
