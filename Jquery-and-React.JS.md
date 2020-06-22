@@ -12,7 +12,7 @@ Since the information on the single page application we are building needs to be
 
 The overall internet consensus is that JQuery is on its last legs in the industry and soon everyone will be using react as a base technology. However, a lot of existing web pages still use Jquery so it's still important to have the basic knowledge of the API. 
 
-Some specific aspects of the APP will use Jquery and some will use react. This application has only a few components to handle for the minimum viable product and certain behaviours will be expected for them so it makes sense to use Jquery in some places. For updating the webpage with database information it would be better to use. 
+Some specific aspects of the APP will use Jquery and some will use react. This application has only a few components to handle for the minimum viable product and certain behaviours will be expected for them so it makes sense to use Jquery in some places. For updating the webpage with database information it would be better to use react. 
 
 Articles used:
 https://www.freecodecamp.org/forum/t/when-should-i-use-jquery-vs-react/191356
