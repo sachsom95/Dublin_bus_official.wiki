@@ -86,3 +86,17 @@ The next steps in the design are to:
 * Add some functionality with jquery for filling out the forms 
 * fix spacing issues with the layout so that it is more compact while being easy to use and read! 
 * begin to design and implement a weather widget 
+
+# Tuesday June 23rd 2020 
+
+I have completed some of the previous steps that needed to happen for better UX. As you can see from the screen shots below, there is a date time picker that is correctly implemented. The navigation bar has been improved and functions in mobile view. The Journey planner, log in page and sign up page have all been styled to share a cohesive theme. Jquery powers the date time picker.
+
+<img width="1221" alt="Screen Shot 2020-06-23 at 6 05 01 PM" src="https://user-images.githubusercontent.com/54979804/85433329-305a0700-b57c-11ea-9b83-f2ef90f121ea.png">
+<img width="1207" alt="Screen Shot 2020-06-23 at 6 05 13 PM" src="https://user-images.githubusercontent.com/54979804/85433332-318b3400-b57c-11ea-9144-f0a840c8140e.png">
+<img width="1224" alt="Screen Shot 2020-06-23 at 6 04 45 PM" src="https://user-images.githubusercontent.com/54979804/85433340-32bc6100-b57c-11ea-8142-ef28bea518db.png">
+<img width="350" alt="Screen Shot 2020-06-23 at 6 06 48 PM" src="https://user-images.githubusercontent.com/54979804/85433416-52ec2000-b57c-11ea-94b5-a2bf13259043.png">
+
+The next steps in the design will be:
+* Continue to improve on the spacing so that the layout remains easy to read. 
+* Continue to design a weather widget and figure out the appropriate placing for it on the journey planner page.  
+* Perhaps implement a few more templates for an "About" section and other links in the footer. 
