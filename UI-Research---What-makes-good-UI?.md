@@ -15,3 +15,4 @@ Things to consider for designing for multiple screens, or designing a single app
 * If necessary some light shading will be used to help encourage users to find submit buttons to suggest some interactivity. 
 * Out webapp has breakpoints thanks to bootstrap to make the smaller screen more intuitive. The map goes underneath the search bars, but this could be done better because the map is then cut in half and if you can’t see it properly, why is it there?  
 * The user will expect the learned interaction with the app will continue in the same way on the different sized screens. Therefore the expected patter on desktop should be imitated on mobile. We will achieve this by making the interaction options consistent and logical throughout the app. 
+*the content should be like water, wherever you pour it, it should take the appropriate shape. This is a metaphor from Josh Clark.  
