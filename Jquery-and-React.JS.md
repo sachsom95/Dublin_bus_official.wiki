@@ -18,3 +18,14 @@ Articles used:
 https://www.freecodecamp.org/forum/t/when-should-i-use-jquery-vs-react/191356
 https://www.c-sharpcorner.com/article/what-and-why-reactjs/#:~:text=React.,to%20create%20reusable%20UI%20components.
 https://reactjs.org/docs/getting-started.html
+
+# Further Opinions Based on Further Research 
+* https://techbullion.com/5-best-front-end-web-development-technologies-in-2020/ This article suggests that JQuery is still one of the hottest front end development tools in 2020. 
+
+* And further research into react shows that this is a technology that makes it easier to develop more complicated applications with many users posting and contributing information. These kind of actions are what slows down the app response time. 
+
+* Therefore, it may be best for our application to stick to Jquery, Javascript, HTML and CSS rather than completely revamping the app for a technology that is a bit overkill for the scope of our project. Our app can be made simple and elegant with Javascript and Jquery. It seems using them together as previously thought is not as good an idea! React is all encompassing and even makes HTML a thing of the past. Becoming more proficient in Javascript and JQuery will definitely be good for industry because not many applications use React at the moment. While it's a good skill to learn and definitely a way to program UI quickly, I think that sticking to the front end basics is good to maintain and learn!  
+
+* To incorporate React we will have to completely restructure the Django app and install several things like the Django Rest API. We have already made really great progress incorporating the frontend and the backend in the existing Jquery/Javascript application so I think to change things now would set our progress back. 
+
+*  Also React Native has a lot of extra steps if you want the application to appear on the web. Since our assignment is to create a web app that is designed for mobile, using React Native would create an extra step in that process and perhaps even complicate things further down the line. 
