@@ -1,6 +1,6 @@
 # Jquery 
 ## What is it?
-This is used for directly manipulating the DOM through the jquery library. It's quick and easy to implement because it is a fast and feature rich. If you know exactly which components you want to change and when you want to change them, Jquery is very good.  
+This is used for directly manipulating the DOM through the jquery library. It's quick and easy to implement because it is a fast and feature rich. If you know exactly which components you want to change and when you want to change them, Jquery is very good. JQuery is a JavaScript Library and it makes using JavaScript much easier! 
 Jquery renders every time.
 # React.JS
 ## What is it? 
