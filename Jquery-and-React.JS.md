@@ -2,6 +2,9 @@
 ## What is it?
 This is used for directly manipulating the DOM through the jquery library. It's quick and easy to implement because it is a fast and feature rich. If you know exactly which components you want to change and when you want to change them, Jquery is very good. JQuery is a JavaScript Library and it makes using JavaScript much easier! 
 Jquery renders every time.
+
+### JQuery always returns a JQuery object 
+When you use Jquery to grab an object, JQuery wraps it in a "wrapper". When inside the wrapper you have access to all the library. Once the object is out of the wrapper it's back to vanilla JavaScript.   
 # React.JS
 ## What is it? 
 React is used when you have to update the DOM constantly with new information (like facebook timeline). It is ideal for single page apps.  React will update these components and render the changes quickly. It helps to manage the state of the pages of the app and is very good for one page UI's. This can be used with user's profile name and picture. React is modular so the code is easily reused, it's scalable and if the app needs to display a lot of changing data, react will preform the best.    
