@@ -226,10 +226,10 @@ def profile(request):
 The implementation is different for class-based views. Now if you try to access the profile page you will get an error and error is as follows: 'The current path, accounts/login/, didn't match any of these.' . This is because Django looks for login page in default location but we had a different login page so we need to configure that. So go back to PROJECT settings and add the following. 
 
 ```
-
 LOGIN_URL = 'NAME OF YOUR LOCATION TO REDIRECT'
 
 ```
+
 example
 
 
