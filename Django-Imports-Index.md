@@ -18,3 +18,10 @@ This page will be used as an index for all the imports we will use or know about
 
 6. `from django.contrib import messages`<br>
     used to create messages in webpage similar to a toast but not like a toast
+
+7. `from django.contrib.auth.decorators import login_required`<br>
+    used to enable login required decorator
+
+
+
+
