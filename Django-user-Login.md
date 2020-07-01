@@ -184,5 +184,55 @@ so it will be
 ```py
     path('profile/',user_views.profile,name='profile'),
 ```
-And now go to our users app and in that  `views.py` add the logic for now we will just render the user name
+And now go to our users app and in that  `views.py` add the logic, for now, we will just render the user name before that let's make a 'profile.html' in users app
 
+```html
+{% extends "blog/base.html" %}
+{% block content %}
+
+<h1>{{ user.username }}</h1>>
+
+{% endblock content%}
+```
+
+ Go to 'base.html' and add it to navigation
+
+```py
+{% if user.is_authenticated %}
+   <a class="nav-item nav-link" href="{% url 'logout' %}">Logout</a>
+   <a class="nav-item nav-link" href="{% url 'profile' %}">Profile</a>
+{% else %}
+```
+ and in users app 'view.py' add the logic which is 
+
+```py
+def profile(request):
+    return render(request, 'users/profile.html')
+```
+Now if we run server, login, and go to the profile we should see our user name. If we logout and access via routes we can still access the profile page however the username is not displayed to us. This is a behavior we don't want.
+
+To prevent this we use the <b> login required decorator</b>. To use that we need to import `from django.contrib.auth.decorators import login_required`
+
+and then add the decorator as follows
+
+```py
+from django.contrib.auth.decorators import login_required
+
+@login_required
+def profile(request):
+    return render(request, 'users/profile.html')
+
+``
+The implementation is different for class-based views. Now if you try to access the profile page you will get an error and error is as follows: 'The current path, accounts/login/, didn't match any of these.' . This is because Django looks for login page in default location but we had a different login page so we need to configure that. So go back to PROJECT settings and add the following. 
+```
+LOGIN_URL = 'NAME OF YOUR LOCATION TO REDIRECT'
+
+```
+example
+
+```
+LOGIN_URL = 'login'
+
+```
+
+And now if user tries to access the website part which is restricted to the logged-in user he will be redirected to login page.
