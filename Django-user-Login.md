@@ -240,4 +240,4 @@ LOGIN_URL = 'login'
 ```
 
 
-And now if user tries to access the website part which is restricted to the logged-in user he will be redirected to login page.
+And now if a user tries to access the website part which is restricted to the logged-in user he will be redirected to login page. Another interesting feature about this is that if we look at link we see a next redirection which means once we are logged in Django will take us back to page we were trying to access without the loggin in which is cool.
