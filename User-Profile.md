@@ -35,7 +35,7 @@ After that, if we go to the admin page and check if have something called profil
 
 set them as 
 
-```
+```py
 
 MEDIA_ROOT=os.path.join(BASE_DIR,'media')
 MEDIA_URL='/media/'
@@ -63,3 +63,73 @@ Now lets update our profile template
 {% endblock content %}
 
 ```
+
+Now interms of serving the files we need to refer to django docs for production and testing as both are different [serving static files docs](https://docs.djangoproject.com/en/2.1/howto/static-files/#serving-files-uploaded-by-a-user-during-development) in the docs they tell us to copy the following codes 
+
+```py
+
+from django.conf import settings
+from django.conf.urls.static import static
+
+urlpatterns = [
+    # ... the rest of your URLconf goes here ...
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+```
+and add it to our Projects `urls.py`
+
+But we will modify it a bit in such a way that the code will be active only in debug mode so our file will look like this
+
+```py
+
+"""django_project URL Configuration
+
+The `urlpatterns` list routes URLs to views. For more information please see:
+    https://docs.djangoproject.com/en/3.0/topics/http/urls/
+Examples:
+Function views
+    1. Add an import:  from my_app import views
+    2. Add a URL to urlpatterns:  path('', views.home, name='home')
+Class-based views
+    1. Add an import:  from other_app.views import Home
+    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
+Including another URLconf
+    1. Import the include() function: from django.urls import include, path
+    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
+"""
+from django.contrib import admin
+from django.urls import path,include
+# register user app
+from users import views as user_views
+# login
+from django.contrib.auth import views as auth_views
+# media
+from django.conf import settings
+from django.conf.urls.static import static
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('register',user_views.register,name='register'),
+    path('profile/',user_views.profile,name='profile'),
+    path('login/', auth_views.LoginView.as_view(template_name='users/login.html',redirect_authenticated_user=True),name='login'),
+    path('logout/', auth_views.LogoutView.as_view(template_name='users/logout.html'),name='logout'),
+    path('',include('blog.urls')),
+]
+
+
+if settings.DEBUG:
+
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+```
+Now if we run server and look at the profile section we can see our profile. COOOLLLL. 
+
+Next we will add the default image. If we go to a profile without image and right click to view image in browser we get an error message saying that image not found in media/default.jpg so put a default image in that folder note it's not in profile_pic folder.
+
+<h3> Django Signals </h3>
+
+
+
+
+
+
