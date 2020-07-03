@@ -31,3 +31,35 @@ admin.site.register(Profile)
 
 ```
 
+After that, if we go to the admin page and check if have something called profiles then we see it on the page. Now go there and add a picture to one of the profile after that go to django shell using `python manage.py shell`. Import our user models using `from django.contrib.auth.models import User` after that make a query on one of the user for which you saved the profile picture example `user = User.objects.filter(username='sachinsoman').first()` to get a user object since it has a one to one relation we can do `user.profile.image` to get the image. Now if we go to projects root directory a new directory called 'profile_pics' is generated with all our profile pics. Having a directory like this in project root directory is a bad idea as it can clutter our directories because if we have another app with some media it will create an another folder in root directory instead we need all such folder in a single folder called 'media'. We can configure django to save and look for images somewhere else. Go to PROJECTS `settings.py` and add the following two stuff. `MEDIA_ROOT` and `MEDIA_URL`. MEDIA_ROOT is where django will store all data and MEDIA_URL is where we type in the browser to get the data.
+
+set them as 
+
+```
+
+MEDIA_ROOT=os.path.join(BASE_DIR,'media')
+MEDIA_URL='/media/'
+
+```
+
+So MEDIA_ROOT is pointing to a folder called media which is appended using join method so that path is independent of os and MEDIAL_URL will have '/media/' so in our link browser if we use /media in url we will access the images. Now go delete our old profiles with images in admin page and delete the folder in django app and create a new profile. We see that a folder called 'media' is made and in it we have the profile_pic folder.
+
+Now lets update our profile template 
+
+```html
+
+{% extends "blog/base.html" %}
+{% load crispy_forms_tags %}
+{% block content %}
+    <div class="content-section">
+      <div class="media">
+        <img class="rounded-circle account-img" src="{{ user.profile.image.url }}">
+        <div class="media-body">
+          <h2 class="account-heading">{{ user.username }}</h2>
+          <p class="text-secondary">{{ user.email }}</p>
+        </div>
+      </div>
+    </div>
+{% endblock content %}
+
+```
