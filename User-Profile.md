@@ -128,6 +128,70 @@ Next we will add the default image. If we go to a profile without image and righ
 
 <h3> Django Signals </h3>
 
+Right now we need to go to admin page to create a profile and add images. Let's make it in website to have a profile automatically. For that first make a file called `signals.py` in our user app. This is the recomended way in Django. We need to do a series of long imports
+
+```py
+
+from django.db.models.signals import post_save
+from django.contrib.auth.models import User
+from django.dispatch import receiver
+from .models import Profile
+
+```
+the first one is from django signals and it sends a signal when we save something in the database. The next import is our User model. The User model here is called send as when we save it. We get a signal. So when we create a signal we need something to receive it. For that, we need to import the receiver which is a dunder which will make a function have receiver properties and do some tasks. And finally, we import the Profile class which we made as we will use it here to save to db. So we are trying to automatically create a user profile when a new user is created.
+
+With that objective we make a function called make_profile with following arguments: <b> sender, instance, created, **kwargs </b> 
+
+```py
+
+@receiver(post_save, sender=User)
+def create_profile(sender, instance, created, **kwargs):
+    if created:
+        Profile.objects.create(user=instance)
+
+```
+
+so if we get a signal called 'created' we make a db creation. Now to run this function every time a user is created we will use the receiver that we just imported in form of a decorator. The decorator takes two arguments.
+
+It basically means the following when a User is saved send the signal `post_save` the signal will be passed to a receiver and the receiver function here will be set as create_profile it accepts the sender, instance and created. If created then execute the lines of code. Now that we created the profile instance we need to save it. To make the code more verbose we can have an another function to save it.
+
+```py
+
+@receiver(post_save, sender=User)
+def save_profile(sender, instance, **kwargs):
+    instance.profile.save()
+
+```
+
+Or everything in one function like this
+
+```py
+
+
+@receiver(post_save, sender=User)
+def create_profile(sender, instance, created, **kwargs):
+    if created:
+        Profile.objects.create(user=instance)
+        instance.profile.save()
+```
+
+Finally, we need to import our signals in our user apps ready function.So go to users app and add a function called read()
+
+```py
+
+from django.apps import AppConfig
+
+
+class UsersaConfig(AppConfig):
+    name = 'users'
+
+    def ready(self):
+        import users.signals
+
+```
+
+Why we do this? Because Django said so to avoid anomalies with import.
+
 
 
 
