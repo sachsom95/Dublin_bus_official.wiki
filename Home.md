@@ -8,6 +8,7 @@ Use this wiki to Make notes or documentation for other Collaborators. You may al
 * [Templates](https://github.com/sachsom95/Dublin_bus_official/wiki/Django-Templating#-templates-)
 
 * [Admin page](https://github.com/sachsom95/Dublin_bus_official/wiki/Django-Admin#-admin-page-)
+* [Django ORM](https://github.com/sachsom95/Dublin_bus_official/wiki/Django-ORM#-orm-based-database-)
 
 ### JavaScript
 * [JavaScript Intro](https://github.com/sachsom95/Dublin_bus_official/wiki/JavaScript-Notes#-adding-js-to-website-)
