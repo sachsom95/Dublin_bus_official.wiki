@@ -30,7 +30,7 @@ Now in our profile function, we will instantiate both the forms. After which we 
 
 @login_required
 def profile(request):
-    u_form = UserRegisterForm()
+    u_form = UserUpdateForm()
     p_form = ProfileUpdateForm()
 
     context = {
@@ -67,7 +67,80 @@ So in order for both the forms to appear together, we will do something as shown
 
 @login_required
 def profile(request):
-    u_form = UserRegisterForm(instance=request.user)
+    u_form = UserUpdateForm(instance=request.user)
     p_form = ProfileUpdateForm(instance=request.user.profile)
 
 ```
+
+Now we need to create a conditional for the forms in that conditional we will pass in the request objects as well so to pass in data.
+
+```py
+
+    
+
+    
+@login_required
+def profile(request):
+    if request.method == 'POST':
+        u_form = UserUpdateForm(request.POST,instance=request.user)
+        p_form = ProfileUpdateForm(request.POST,
+            request.FILES,instance = request.user.profile)
+        if u_form.is_valid() and p_form.is_valid():
+            u_form.save()
+            p_form.save()
+            messages.success(request, f"Your account updated")
+            return redirect('profile')
+    else:
+        u_form = UserUpdateForm(instance=request.user)
+        p_form = ProfileUpdateForm(instance=request.user.profile)
+
+    context = {
+        'u_form':u_form,
+        'p_form':p_form
+    }
+    
+
+
+    return render(request, 'users/profile.html',context)
+
+```
+
+in the p_form we have 2 request one from form and another one from file for the image after that we check if the forms are valid and we save them. Once that is done we can generate a message like the one we made for registration of user. After that we must redirect to avoid sending the POST request again. 
+
+Now try running it. Update the user go back in the admin page and see if the changes are reflected. 
+
+<h3> Resize Images </h3>
+Our next task is to resize images as we don't need large images for our profile picture. We use pillow package for picture pre-processing. We will need to over-ride save method in user model. So make a function called save() in users `model.py` 
+
+```py
+
+from django.db import models
+# user model
+from django.contrib.auth.models import User
+# the pillow stuff for images
+from PIL import Image
+
+class Profile(models.Model):
+    user = models.OneToOneField(User,on_delete=models.CASCADE)
+    image = models.ImageField(default='default.jpg',upload_to='profile_pics')
+
+
+    def __str__(self):
+        return f'{self.user.username} Profile'
+
+    def save(self):
+        super().save()
+
+        img = Image.open(self.image.path)
+
+        if img.height > 200 or img.width >200 :
+            output_size =(200,200)
+            img.thumbnail(output_size)
+            img.save(self.image.path)
+
+```
+Here we inherit save() using super then open image using pillow, check the dimension and save using pillow
+
+and its done!!!
+
+
