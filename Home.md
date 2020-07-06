@@ -12,6 +12,7 @@ Use this wiki to Make notes or documentation for other Collaborators. You may al
 * [User registration, Crispy forms, User class, User class inheritance](https://github.com/sachsom95/Dublin_bus_official/wiki/User-Registrations)
 * [Login, Logout, Route restriction, Django authentication](https://github.com/sachsom95/Dublin_bus_official/wiki/Django-user-Login)
 * [Profile, Media config, Django Signals](https://github.com/sachsom95/Dublin_bus_official/wiki/User-Profile)
+* [Modify Profile and Image resize](https://github.com/sachsom95/Dublin_bus_official/wiki/Modify-User-Profile-and-Images)
 
 ### JavaScript
 * [JavaScript Intro](https://github.com/sachsom95/Dublin_bus_official/wiki/JavaScript-Notes#-adding-js-to-website-)
