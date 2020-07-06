@@ -40,3 +40,34 @@ def profile(request):
    return render(request, 'users/profile.html',context)
 
 ```
+
+Now in our profile page copy the form from registration.html and paste it in the appropriate places and make the modification.
+
+```html
+
+<form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <fieldset class="form-group">
+            <legend class="border-bottom mb-4"> Profile Info</legend>
+            {{ u_form|crispy }}
+            {{ p_form|crispy }}
+
+        </fieldset>
+        <div class = "form-group">
+            <button class="btn btn-outline-info" type="submit">Update</button>
+        </div>
+        
+    </form>
+
+```
+
+So in order for both the forms to appear together, we will do something as shown above. Now since we are passing in image data we need to add an `enctype` basically an encoding to our post else we won't be able to post pictures so remember to add this to our forms `<form method="POST" enctype="multipart/form-data">`  Now if you run the server we can see the profile page has been updated. If you look at it the fields are not filled with the current user information. So the forms are expected to work with the instances which they are trying to capture. We can pass in our current instances of it to and the form will be filled so our profile function will be updated as follows.
+
+```py
+
+@login_required
+def profile(request):
+    u_form = UserRegisterForm(instance=request.user)
+    p_form = ProfileUpdateForm(instance=request.user.profile)
+
+```
