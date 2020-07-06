@@ -24,3 +24,19 @@ class ProfileUpdateForm(forms.ModelForm):
 
 We will only work on one field and that is 'image'. So now we have 2 forms these will look like one when we render it in html. Now lets add the forms to our apps view. so go to user `views.py` import the forms `from .forms import UserRegisterForm , UserUpdateForm, ProfileUpdateForm
 ` . 
+Now in our profile function, we will instantiate both the forms. After which we need to pass these forms for that lets make a context dictionary and pass it to the template.
+
+```py
+
+@login_required
+def profile(request):
+    u_form = UserRegisterForm()
+    p_form = ProfileUpdateForm()
+
+    context = {
+        'u_form':u_form,
+        'p_form':p_form
+    }
+   return render(request, 'users/profile.html',context)
+
+```
