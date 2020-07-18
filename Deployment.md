@@ -71,7 +71,7 @@ Now open up your local terminal in your local machine and type the following com
 ```
 ssh-keygen -b 4096
 ```
-4096 makes the stuff more secure now it will ask location to save i'll leave it in default location and then it will ask for a pass phrase we can use anything but I decided to leave it blank and it will generate all the stuff. 
+4096 makes the stuff more secure now it will ask location to save I'll leave it in default location and then it will ask for a passphrase we can use anything but I decided to leave it blank and it will generate all the stuff. 
 
 and we see this
 
@@ -80,18 +80,56 @@ Your identification has been saved in /Users/sachinsoman/.ssh/id_rsa. ---> the p
 Your public key has been saved in /Users/sachinsoman/.ssh/id_rsa.pub. ---> public key
 ```
 
-So we need to put our public key in the server so that we can login to the server without a password. Now we need to send the public key to the server we can do this using 'scp' command
+So we need to put our public key in the server so that we can log in to the server without a password. Now we need to send the public key to the server we can do this using 'scp' command
 
 so it will be
 
 ```
 scp ~/.ssh/id_rsa.pub student@137.43.49.25:~/.ssh/authorized_keys
 ```
-so scp our local host location of public key then our server username@ip_address:location where we store it. This will upload the document to given location. After that we need to set the permissions. We need to give owner of the directory read,write and execute permission while  file will have read, write permissions. so we execute
+so SCP our local host location of public key then our server username@ip_address:location where we store it. This will upload the document to given location. After that, we need to set the permissions. We need to give the owner of the directory read, write and execute permission while the file will have read, write permissions. so we execute
 
 ```
 700 ~/.ssh
 600 ~/.ssh/*
 ```
-where hundreth place stands for owner, tens place stands for group and ones place stands for everyone else (700)
-Now we can login without any password.
+where hundredth place stands for the owner, tens place stands for group and ones place stands for everyone else (700)
+Now we can log in without any password. Now we can disable password-based authentication but it is not a good idea as we have other members using the server. But for knowledge sake we will put it here. We can do that by configuring ssh config file.
+
+So 
+```
+vim /etc/ssh/sshd_config
+```
+and change two stuff
+1. PermitRootLogin yes to no
+2. PasswordAuthentication set to no (it is initially commented first uncomment it)
+
+<h3> Set-up Firewall</h3>
+Install ufw (uncomplicated fire wall)
+```
+sudo apt-get install ufw
+```
+I will not make any firewall changes until talking to the admin as I don't want to lock everyone out but what we should do is first allow outgoing and allow ssh and http otherwise we lock ourself out.
+```
+sudo ufw default allow outgoing
+sudo ufw default deny incomming
+sudo ufw allow ssh
+
+```
+Later we will allow http over the port 80.
+
+Also for testing we can have ufw allow port 8000 (sudo ufw allow 8000)
+
+To enable all the stuff do 
+
+```
+sudo ufw enable 
+```
+
+Quick tip use
+
+```
+sudo ufw status
+```
+to see all available ports we will use port 8000 for testing.
+ 
