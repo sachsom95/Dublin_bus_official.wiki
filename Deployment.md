@@ -173,7 +173,8 @@ Now run pip install using our requirments.txt by
 pip install -r requirements.txt
 
 ```
-
+Now we need to do some modifications to our djangos settings.py so vim there go to allowed host and put it in a string format.so `ALLOWED_HOSTS = ['137.43.49.25']` now add this line `STATIC_ROOT = os.path.join(BASE_DIR,'static')` 
+ after that run `python manage.py collectstatic`
 
  
  
