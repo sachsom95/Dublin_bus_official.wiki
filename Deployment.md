@@ -57,5 +57,26 @@ Now logout and login as a new user using ssh
 
 Step 4: <br>
 SSH login via key authentication
-We need to do key-based authentication as it is faster and safer as it cannot be brute-forced and much more convenient 
+We need to do key-based authentication as it is faster and safer as it cannot be brute-forced and much more convenient.Also good for running remote scripts.
+Go to home folder and make a directory called '.ssh'
+
+```
+mkdir -p ~/.ssh
+
+```
+
+Now if we do 'ls -la' we see that .ssh folder is made in home directory.
+
+Now open up your local terminal in your local machine and type the following commands
+```
+ssh-keygen -b 4096
+```
+4096 makes the stuff more secure now it will ask location to save i'll leave it in default location and then it will ask for a pass phrase we can use anything but I decided to leave it blank and it will generate all the stuff. 
+
+and we see this
+
+```
+Your identification has been saved in /Users/sachinsoman/.ssh/id_rsa. ---> the private ket
+Your public key has been saved in /Users/sachinsoman/.ssh/id_rsa.pub. ---> public key
+```
 
