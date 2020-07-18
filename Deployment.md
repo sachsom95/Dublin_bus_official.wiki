@@ -106,16 +106,21 @@ and change two stuff
 
 <h3> Set-up Firewall</h3>
 Install ufw (uncomplicated fire wall)
+
 ```
 sudo apt-get install ufw
+
 ```
+
 I will not make any firewall changes until talking to the admin as I don't want to lock everyone out but what we should do is first allow outgoing and allow ssh and http otherwise we lock ourself out.
+
 ```
 sudo ufw default allow outgoing
 sudo ufw default deny incomming
 sudo ufw allow ssh
 
 ```
+
 Later we will allow http over the port 80.
 
 Also for testing we can have ufw allow port 8000 (sudo ufw allow 8000)
@@ -124,12 +129,14 @@ To enable all the stuff do
 
 ```
 sudo ufw enable 
+
 ```
 
 Quick tip use
 
 ```
 sudo ufw status
+
 ```
 to see all available ports we will use port 8000 for testing.
 
@@ -144,13 +151,16 @@ Now use scp to upload the files
 
 ```
 scp -r dublin_bus_official student@137.43.49.25:~/
+
 ```
 so scp recursive take directory dublin_bus_official and paste it to our vm
 
 Now install python and python venv
+
 ```
 sudo apt-get install python3-pip
 sudo apt-get install python3-venv
+
 ```
 NOTE in our case we needed to install venv for python 3.7
 
@@ -171,7 +181,6 @@ source venv/bin/activate
 
 ```
 Now run pip install using our requirments.txt by
-
 
 ```
 pip install -r requirements.txt
