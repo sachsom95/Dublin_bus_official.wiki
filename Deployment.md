@@ -132,4 +132,48 @@ Quick tip use
 sudo ufw status
 ```
 to see all available ports we will use port 8000 for testing.
+
+<h1> Part 2 </h1>
+
+Now we push our application before that we generate a requirments.txt and use it to install all dependencies so activate the environment then
+```
+pip freeze > requirments.txt
+
+```
+Now use scp to upload the files
+
+```
+scp -r dublin_bus_official student@137.43.49.25:~/
+```
+so scp recursive take directory dublin_bus_official and paste it to our vm
+
+Now install python and python venv
+```
+sudo apt-get install python3-pip
+sudo apt-get install python3-venv
+```
+NOTE in our case we needed to install venv for python 3.7
+```
+apt install python3.7-venv
+```
+now run
+
+```
+python3 -m venv dublin_bus_official/venv
+```
+Ie create a environment call venv in dublin_bus_official. Now activate our environment with 
+```
+source venv/bin/activate
+
+```
+Now run pip install using our requirments.txt by
+
+
+```
+pip install -r requirements.txt
+
+```
+
+
+ 
  
