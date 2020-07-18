@@ -3,6 +3,7 @@ Welcome to the Dublin_bus_official wiki!
 Use this wiki to Make notes or documentation for other Collaborators. You may also make style documents for everyone to use.
 
 ### Index For All things Django
+* [Deployment](https://github.com/sachsom95/Dublin_bus_official/wiki/Deployment#ucd-linux-server)
 * [Django Basics](https://github.com/sachsom95/Dublin_bus_official/wiki/Django-wiki#django)
 
 * [Templates](https://github.com/sachsom95/Dublin_bus_official/wiki/Django-Templating#-templates-)
