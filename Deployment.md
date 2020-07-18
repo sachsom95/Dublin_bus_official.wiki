@@ -80,3 +80,18 @@ Your identification has been saved in /Users/sachinsoman/.ssh/id_rsa. ---> the p
 Your public key has been saved in /Users/sachinsoman/.ssh/id_rsa.pub. ---> public key
 ```
 
+So we need to put our public key in the server so that we can login to the server without a password. Now we need to send the public key to the server we can do this using 'scp' command
+
+so it will be
+
+```
+scp ~/.ssh/id_rsa.pub student@137.43.49.25:~/.ssh/authorized_keys
+```
+so scp our local host location of public key then our server username@ip_address:location where we store it. This will upload the document to given location. After that we need to set the permissions. We need to give owner of the directory read,write and execute permission while  file will have read, write permissions. so we execute
+
+```
+700 ~/.ssh
+600 ~/.ssh/*
+```
+where hundreth place stands for owner, tens place stands for group and ones place stands for everyone else (700)
+Now we can login without any password.
