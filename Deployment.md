@@ -198,12 +198,12 @@ python manage.py runserver 0.0.0.0:8000
 
 Now go to browser and put ipaddress:8000 and voila we have website yaay!!!
 
-<h1> Part 3 </h3>
+<h3> Part 3 </h3>
 Now the deployment above was on django server for development purposes. We need to use something like Apache or Nginx for real deployment.
 Step 1:
 
 we will start of by installing `Apache2`. so
-```
+```sh
 sudo apt-get install apache2
 
 ```
@@ -211,46 +211,46 @@ Step 2:
 
 Now install mod-wsgi by 
 
-```
+```sh
 sudo apt-get install libapache2-mod-wsgi-py3
 
 ```
 Now we need to configure apache server. Now `cd /etc/apache2/sites-available/` this is where all the cofigs are store if we look at the files there are already some default files present there we will just create another file by copying one of the configs 
 
-```
+```sh
 sudo cp 000-default.conf django_dublin_bus.conf
 
 ```
 
 we will edit it using vim so `vim django_dublin_bus.conf`
 
-we see something like this in the begining `<VirtualHost *:80>` this means port 80 is used for http so whenever we put ip address of our server we will follow the following rules. It is a handfull so I will write it line by line with explaination and then the final config file iteself.
+we see something like this in the beginning `<VirtualHost *:80>` this means port 80 is used for http so whenever we put ip address of our server we will follow the following rules. It is a handful so I will write it line by line with explanation and then the final config file itself.
 
 so all the things we about add is just above `</VirtualHost>` The first thing we going to do is add an alias to our static file so it is
 
-```
+```sh
 Alias /static /home/student/dublin_bus_offical/django_server/dublin_bus/static
 
 ```
 So go to our project directory where our static file is located. Now provide permission for the files by writting the following lines of codes.
 
-```
+```sh
 <Directory /home/student/dublin_bus_offical/django_server/dublin_bus/static>
 Require all granted
   </Directory>
 ```
 Next, we need to do something similar for our media folder as well
 
-```
+```sh
 Alias /media /home/student/dublin_bus_offical/django_server/dublin_bus/media
   <Directory /home/student/dublin_bus_offical/django_server/dublin_bus/media>
 Require all granted
   </Directory>
 ```
-Next we need to give access to the `wsgi.py` file. As Apache is going to talk to our app via `wsgi.py` file.
+Next, we need to give access to the `wsgi.py` file. As Apache is going to talk to our app via `wsgi.py` file.
 so that will be 
 
-```
+```sh
 <Directory /home/student/dublin_bus_offical/django_server/dublin_bus/dublin_bus>
     <Files wsgi.py>
         Require all granted
@@ -258,12 +258,45 @@ so that will be
   </Directory>
 ```
 
-Now we need to say how we are going to handle the wsgi. As per django docs DAEMON mode is the preffered method
+Now we need to say how we are going to handle the wsgi. As per Django docs DAEMON mode is the preferred method
 
 ```sh
 WSGIScriptAlias / /home/student/dublin_bus_offical/django_server/dublin_bus/dublin_bus/wsgi.py
 # dublin_bus will be the process name
+#venv points to location of virtual environment
 WSGIDaemonProcess dublin_bus python-path=/home/student/dublin_bus_official/django_server python-home=/home/student/dublin_bus_official/venv
+#process group will same as daemon process
 WSGIProcessGroup dublin_bus
 ```
- 
+
+
+so the full thing would look like this
+
+```sh
+Alias /static /home/student/dublin_bus_offical/django_server/dublin_bus/static
+  <Directory /home/student/dublin_bus_offical/django_server/dublin_bus/static>
+        Require all granted
+  </Directory>
+
+Alias /media /home/student/dublin_bus_offical/django_server/dublin_bus/media
+  <Directory /home/student/dublin_bus_offical/django_server/dublin_bus/media>
+        Require all granted
+  </Directory>
+
+  <Directory /home/student/dublin_bus_offical/django_server/dublin_bus/dublin_bus>
+    <Files wsgi.py>
+        Require all granted
+    </Files>
+  </Directory>
+
+        WSGIScriptAlias / /home/student/dublin_bus_offical/django_server/dublin_bus/dublin_bus/wsgi.py
+        WSGIDaemonProcess dublin_bus python-path=/home/student/dublin_bus_official/django_server python-home=/home/student/dublin_bus_official/venv
+        WSGIProcessGroup dublin_bus
+
+```
+Next, save the document and run the config file
+
+```sh
+sudo a2ensite django_dublin_bus.conf 
+```
+
