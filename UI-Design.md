@@ -100,3 +100,16 @@ The next steps in the design will be:
 * Continue to improve on the spacing so that the layout remains easy to read. 
 * Continue to design a weather widget and figure out the appropriate placing for it on the journey planner page.  
 * Perhaps implement a few more templates for an "About" section and other links in the footer. 
+
+# Week of July 20th 
+
+The app is beginning to take shape in regards to a more permanent UI. The features that correspond to each other like the direction inputs and submit button are put close together for ease of user identification. I used "Cards" to separate the unique features so that they are easy to differentiate from each other. The direction panel also holds the results of the journey planner inputs and displays them in a lightly styled list. This makes it easy for the user to gather the information they are seeking (estimated journey time and directions and how long each journey step will take) because they are in one place and spaced in a way that's easy to read and understand the information displayed is related to the results of the search. The information is also just about the journey in question, so it is limited to only one input at a time. 
+ 
+<img width="343" alt="Screen Shot 2020-07-20 at 4 21 34 PM" src="https://user-images.githubusercontent.com/54979804/87955126-353fa700-caa5-11ea-8720-d541a0253493.png">
+<img width="1299" alt="Screen Shot 2020-07-20 at 4 21 15 PM" src="https://user-images.githubusercontent.com/54979804/87955131-3670d400-caa5-11ea-9801-38499e02f794.png">
+<img width="346" alt="Screen Shot 2020-07-20 at 4 21 25 PM" src="https://user-images.githubusercontent.com/54979804/87955133-37096a80-caa5-11ea-94fb-3c47a3666263.png">
+
+The next steps will be: 
+* improve the directions UI by making it easier to read
+* create a more stylized look for the account page 
+* Create an avatar in the nav so the user knows when they have logged in and can easily manage their account with this knowledge.  
