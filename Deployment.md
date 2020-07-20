@@ -294,9 +294,82 @@ Alias /media /home/student/dublin_bus_offical/django_server/dublin_bus/media
         WSGIProcessGroup dublin_bus
 
 ```
-Next, save the document and run the config file
+Next, save the document and run the config file to enable the site through apache so apache2 enable site the project
 
 ```sh
 sudo a2ensite django_dublin_bus.conf 
 ```
+After that disable default site by running which is 000-default and we saw it to had a config file
 
+```sh
+sudo a2dissite 000-default
+
+```
+Next we need to give access for apache to our other resources like our database, media folder with read and write permission.
+
+```sh
+sudo chown :www-data /home/student/dublin_bus_official/django_server/dublin_bus/db.sqlite3
+
+```
+chown changes the owner of the directory www-data is the apache user. Basically make apache the group owner on the file
+
+after that chnage permission 
+
+```sh
+sudo chmod 664 /home/student/dublin_bus_official/django_server/dublin_bus/db.sqlite3
+
+```
+Next change owner of entire project directory  by
+```sh
+sudo chown :www-data dublin_bus_official/
+```
+We need to do this for media folder and static files as well.
+
+```sh
+sudo chown -R :www-data /home/student/dublin_bus_official/django_server/dublin_bus/media/
+sudo chmod -R 775 /home/student/dublin_bus_official/django_server/dublin_bus/media
+```
+this will allow apach to write and read from media folder (-R for recursive)
+
+
+Next we need to do the configuration for environment variable but we will write a config file instead.
+so make it 
+
+```sh
+sudo touch /etc/config.json
+```
+
+Go to our settings.py in django_project and look for secret key and remove the secret key from the file 
+to make the setting look like this SECRET_KEY =''.
+
+Now go back to the config.json and write
+
+```sh
+{
+
+        "SECRET_KEY":"YOUR_KEY"
+}
+```
+Now vim into settings.py and add the following to load the json file
+
+```sh
+
+import json
+
+with open('/etc/config.json') as config_file:
+    config = json.load(config_file)
+```
+
+and set your secret key as follows
+
+```sh
+
+SECRET_KEY = config['SECRET_KEY']
+
+```
+
+Diable port 8000
+
+```sh
+sudo ufw delete allow 8000
+```
