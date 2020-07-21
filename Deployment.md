@@ -373,3 +373,9 @@ Diable port 8000
 ```sh
 sudo ufw delete allow 8000
 ```
+
+restart apache server
+
+```sh
+sudo service apache2 restart
+```
