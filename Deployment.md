@@ -379,3 +379,9 @@ restart apache server
 ```sh
 sudo service apache2 restart
 ```
+
+Read log files
+
+```sh
+sudo tail /var/log/apache2/error.log
+```
