@@ -174,7 +174,7 @@ now run
 python3 -m venv dublin_bus_official/venv
 
 ```
-Ie create a environment call venv in dublin_bus_official. Now activate our environment with 
+Ie create a environment call venv in dublin_bus_official, We can install venv where ever we want. Now activate our environment with 
 
 ```
 source venv/bin/activate
