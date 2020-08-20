@@ -1,6 +1,6 @@
 Welcome to the Dublin_bus_official wiki!
 
-Use this wiki to Make notes or documentation for other Collaborators. You may also make style documents for everyone to use.
+Use this wiki to Make notes or documentation for other Collaborators. You may also make style documents for everyone to use. Only common pages are highlighted here to see all topic check the navigation on right --->
 
 ### Index For All things Django
 * [Deployment](https://github.com/sachsom95/Dublin_bus_official/wiki/Deployment#ucd-linux-server)
